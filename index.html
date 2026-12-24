@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>★☆潘紅澧 CASPAR POON☆★ 異次元官方超醜獵奇個人主頁 (最佳解像度 800x600)</title>
+  <style>
+    /* ============================================================
+       極致醜陋 × 1998 GeoCities × 精神污染獵奇美學 CSS
+       ============================================================ */
+    * {
+      box-sizing: border-box;
+      cursor: crosshair;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      font-family: "Comic Sans MS", "PMingLiU", "新細明體", "DFKai-SB", "標楷體", "Papyrus", cursive, serif;
+      color: #00ff00;
+      background-color: #ff00ff;
+      background-image:
+        repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 0, 0.35) 0px,
+          rgba(255, 255, 0, 0.35) 18px,
+          rgba(0, 255, 255, 0.35) 18px,
+          rgba(0, 255, 255, 0.35) 36px,
+          rgba(255, 0, 128, 0.35) 36px,
+          rgba(255, 0, 128, 0.35) 54px
+        ),
+        url('./images/nostril_god.jpg');
+      background-size: auto, 135px 175px;
+      background-attachment: fixed;
+      animation: bgDrift 12s linear infinite;
+    }
+
+    @keyframes bgDrift {
+      0% { background-position: 0 0, 0 0; }
+      100% { background-position: 200px 200px, 270px -350px; }
+    }
+
+    @keyframes rainbowText {
+      0%   { color: #ff0000; text-shadow: 3px 3px 0 #00ff00, -3px -3px 0 #0000ff; }
+      20%  { color: #ffff00; text-shadow: 3px 3px 0 #ff00ff, -3px -3px 0 #00ffff; }
+      40%  { color: #00ff00; text-shadow: 3px 3px 0 #ff0000, -3px -3px 0 #ffff00; }
+      60%  { color: #00ffff; text-shadow: 3px 3px 0 #ff6600, -3px -3px 0 #9900ff; }
+      80%  { color: #ff00ff; text-shadow: 3px 3px 0 #00ff00, -3px -3px 0 #ff0000; }
+      100% { color: #ff0000; text-shadow: 3px 3px 0 #00ff00, -3px -3px 0 #0000ff; }
+    }
+
+    @keyframes blinkHard {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    @keyframes wobble {
+      0%   { transform: rotate(-4deg) scale(1, 1); }
+      25%  { transform: rotate(5deg) scale(1.08, 0.9); }
+      50%  { transform: rotate(-6deg) scale(0.92, 1.12); }
+      75%  { transform: rotate(4deg) scale(1.05, 0.95); }
+      100% { transform: rotate(-4deg) scale(1, 1); }
+    }
+
+    @keyframes spinCrazy {
+      0%   { transform: rotate(0deg) scale(1); }
+      50%  { transform: rotate(180deg) scale(1.25, 0.7); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    @keyframes shakeViolent {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      20% { transform: translate(-6px, 4px) rotate(-3deg); }
+      40% { transform: translate(6px, -5px) rotate(3deg); }
+      60% { transform: translate(-5px, -4px) rotate(-2deg); }
+      80% { transform: translate(5px, 5px) rotate(2deg); }
+      100% { transform: translate(0, 0) rotate(0deg); }
+    }
+
+    @keyframes stretchFace {
+      0%, 100% { transform: scaleX(1) scaleY(1); }
+      50% { transform: scaleX(1.65) scaleY(0.65); }
+    }
+
+    /* 精神污染濾鏡容器 */
+    #curse-wrapper {
+      transition: filter 0.15s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* 進入結界門 (啟動魔音用) */
+    #entry-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background:
+        repeating-conic-gradient(#000 0% 25%, #ff00ff 0% 50%) 50% / 40px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .gate-box {
+      background: #c0c0c0;
+      border: 6px outset #ffffff;
+      max-width: 560px;
+      width: 100%;
+      box-shadow: 16px 16px 0 #000000;
+      color: #000;
+    }
+
+    .win95-titlebar {
+      background: linear-gradient(90deg, #000080, #1084d0, #ff00ff);
+      color: #ffff00;
+      font-weight: bold;
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 16px;
+      font-family: "MS Sans Serif", "新細明體", monospace;
+    }
+
+    .win95-btn {
+      background: #c0c0c0;
+      border: 3px outset #ffffff;
+      color: #000;
+      font-weight: bold;
+      padding: 4px 10px;
+      font-family: "Comic Sans MS", "新細明體", sans-serif;
+      cursor: pointer;
+    }
+
+    .win95-btn:active {
+      border-style: inset;
+    }
+
+    .gate-content {
+      padding: 18px;
+      text-align: center;
+      background: #ffff99;
+      border: 4px inset #808080;
+      margin: 8px;
+    }
+
+    .gate-content img {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border: 6px ridge #ff0000;
+      border-radius: 50%;
+      animation: spinCrazy 4s linear infinite;
+    }
+
+    /* 頂部跑馬燈地獄 */
+    .marquee-strip {
+      background: #000000;
+      border-top: 5px dashed #ff0000;
+      border-bottom: 5px dotted #00ff00;
+      padding: 6px 0;
+      font-size: 22px;
+      font-weight: 900;
+      color: #ffff00;
+      text-shadow: 2px 2px #ff00ff;
+    }
+
+    .marquee-strip-2 {
+      background: #00ff00;
+      color: #ff0000;
+      border-bottom: 6px double #0000ff;
+      font-size: 17px;
+      font-weight: bold;
+      padding: 4px 0;
+    }
+
+    /* 主頁骨幹表格 (故意超醜不對稱) */
+    .main-container {
+      max-width: 1080px;
+      margin: 18px auto;
+      background: rgba(0, 0, 128, 0.88);
+      border: 14px ridge #ff00ff;
+      outline: 8px dashed #ffff00;
+      box-shadow: 20px 20px 0 #00ff00, -15px -15px 0 #ff0000;
+      padding: 14px;
+    }
+
+    /* WordArt 災難標題 */
+    .hero-header {
+      background: linear-gradient(135deg, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff);
+      border: 10px groove #ffffff;
+      padding: 16px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wordart-title {
+      font-family: "Impact", "標楷體", "Comic Sans MS", sans-serif;
+      font-size: clamp(32px, 6vw, 66px);
+      margin: 6px 0;
+      letter-spacing: 3px;
+      transform: skewX(-14deg) rotate(-2deg);
+      animation: rainbowText 1.4s linear infinite;
+      -webkit-text-stroke: 2px #000000;
+      line-height: 1.1;
+    }
+
+    .sub-chaos {
+      background: #000000;
+      color: #00ffff;
+      display: inline-block;
+      padding: 6px 14px;
+      border: 4px dotted #ff00ff;
+      font-size: 19px;
+      transform: rotate(2deg);
+      margin-top: 8px;
+    }
+
+    .blink {
+      animation: blinkHard 0.65s infinite;
+    }
+
+    /* 頂部控制列 */
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+      background: #808000;
+      border: 6px inset #00ff00;
+      padding: 12px;
+      margin: 14px 0;
+    }
+
+    .ugly-btn {
+      background: linear-gradient(180deg, #ffff00, #ff6600);
+      color: #0000ff;
+      border: 5px outset #ff00ff;
+      padding: 8px 14px;
+      font-size: 16px;
+      font-weight: 900;
+      font-family: "Comic Sans MS", "標楷體", sans-serif;
+      text-shadow: 1px 1px #ffffff;
+      cursor: pointer;
+    }
+
+    .ugly-btn:hover {
+      background: linear-gradient(180deg, #00ff00, #ff00ff);
+      color: #ffff00;
+      transform: scale(1.12) rotate(-3deg);
+    }
+
+    /* 假 90s 瀏覽器導航表 */
+    .retro-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 8px;
+      background: #008080;
+      border: 6px outset #ffffff;
+      margin: 14px 0;
+    }
+
+    .retro-table td, .retro-table th {
+      border: 4px inset #ffff00;
+      padding: 10px;
+      vertical-align: top;
+    }
+
+    /* 左側個人異常檔案 */
+    .sidebar-cell {
+      width: 34%;
+      background: repeating-linear-gradient(
+        -45deg,
+        #330033,
+        #330033 12px,
+        #003300 12px,
+        #003300 24px
+      );
+      color: #ffff00;
+    }
+
+    .profile-avatar {
+      width: 100%;
+      max-width: 240px;
+      display: block;
+      margin: 0 auto 10px;
+      border: 8px ridge #00ffff;
+      animation: wobble 3s ease-in-out infinite;
+    }
+
+    .profile-avatar:hover {
+      animation: stretchFace 0.45s infinite;
+      filter: invert(100%) contrast(250%);
+    }
+
+    .stat-box {
+      background: #000;
+      border: 3px solid #ff0000;
+      padding: 8px;
+      margin: 8px 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #00ff00;
+    }
+
+    .stat-label {
+      color: #ff00ff;
+      font-weight: bold;
+      background: #ffff00;
+      padding: 1px 4px;
+    }
+
+    /* 右側主內容 */
+    .content-cell {
+      width: 66%;
+      background: #ff99cc;
+      color: #000080;
+    }
+
+    .section-banner {
+      background: linear-gradient(90deg, #ff0000, #000000, #00ff00);
+      color: #ffff00;
+      border: 5px double #00ffff;
+      padding: 8px 12px;
+      font-size: 24px;
+      font-weight: 900;
+      margin: 0 0 12px 0;
+      text-shadow: 2px 2px #ff00ff;
+      transform: rotate(-1deg);
+    }
+
+    /* 7 張珍藏獵奇生態館 */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .specimen-card {
+      background: #ffff00;
+      border: 7px ridge #ff0000;
+      padding: 8px;
+      position: relative;
+      box-shadow: 7px 7px 0 #0000ff;
+      transition: transform 0.2s;
+    }
+
+    .specimen-card:nth-child(odd) {
+      transform: rotate(-2deg);
+      background: #ccff00;
+      border-color: #ff00ff;
+    }
+
+    .specimen-card:nth-child(even) {
+      transform: rotate(2deg);
+      background: #00ffff;
+      border-color: #ff6600;
+    }
+
+    .specimen-card:hover {
+      transform: scale(1.07) rotate(0deg);
+      z-index: 10;
+    }
+
+    .specimen-img-wrap {
+      overflow: hidden;
+      border: 5px inset #000000;
+      background: #000;
+      height: 230px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .specimen-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: all 0.25s;
+    }
+
+    /* 每張相都有唔同獵奇 hover 變形效果 */
+    .fx-stretch:hover img { transform: scaleX(1.9) scaleY(0.55); filter: contrast(220%) saturate(400%); }
+    .fx-spin:hover img    { animation: spinCrazy 0.8s linear infinite; filter: hue-rotate(180deg); }
+    .fx-shake:hover img   { animation: shakeViolent 0.2s infinite; filter: invert(100%); }
+    .fx-zoom:hover img    { transform: scale(2.2) rotate(12deg); filter: sepia(100%) saturate(600%) hue-rotate(280deg); }
+    .fx-glitch:hover img  { transform: skewX(28deg) scale(1.2); filter: contrast(400%) brightness(1.4); }
+    .fx-sock:hover img    { transform: scale(1.8) translateY(-28%); filter: drop-shadow(0 0 12px red); }
+    .fx-salute:hover img  { transform: perspective(300px) rotateY(35deg) scale(1.15); filter: saturate(500%); }
+
+    .specimen-title {
+      background: #ff0000;
+      color: #ffff00;
+      font-weight: 900;
+      font-size: 16px;
+      padding: 4px 6px;
+      margin: 6px 0 4px;
+      text-align: center;
+      border: 2px dashed #00ff00;
+    }
+
+    .specimen-desc {
+      font-size: 13px;
+      line-height: 1.45;
+      color: #000000;
+      background: rgba(255, 255, 255, 0.78);
+      padding: 5px;
+      border: 2px dotted #0000ff;
+    }
+
+    /* 抽籤機 & 留言板 */
+    .oracle-box {
+      background: #000000;
+      border: 8px groove #00ff00;
+      padding: 14px;
+      margin: 16px 0;
+      text-align: center;
+      color: #ffff00;
+    }
+
+    #oracle-output {
+      min-height: 60px;
+      background: #220022;
+      border: 4px dashed #ff00ff;
+      padding: 10px;
+      margin: 10px 0;
+      font-size: 20px;
+      color: #00ffff;
+      font-weight: bold;
+    }
+
+    .guestbook-box {
+      background: #c0c0c0;
+      border: 6px outset #ffffff;
+      color: #000000;
+      padding: 12px;
+      margin-top: 16px;
+    }
+
+    .guestbook-entry {
+      background: #ffffcc;
+      border: 3px dashed #ff0000;
+      padding: 8px;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+
+    /* 訪客計數器 + 爛按鈕 */
+    .hit-counter {
+      display: inline-block;
+      background: #000000;
+      color: #ff0000;
+      font-family: "Courier New", monospace;
+      font-size: 28px;
+      font-weight: bold;
+      letter-spacing: 4px;
+      padding: 6px 14px;
+      border: 5px inset #808080;
+      text-shadow: 0 0 8px #ff0000;
+    }
+
+    .footer-badges {
+      text-align: center;
+      padding: 14px;
+      background: #000000;
+      border-top: 8px ridge #ffff00;
+      color: #00ff00;
+      margin-top: 16px;
+    }
+
+    .retro-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      margin: 4px;
+      font-size: 12px;
+      font-weight: bold;
+      border: 3px outset #fff;
+      background: #000080;
+      color: #ffff00;
+    }
+
+    /* DVD 彈跳鼻孔頭 */
+    #dvd-caspar {
+      position: fixed;
+      width: 95px;
+      height: 95px;
+      border-radius: 50%;
+      border: 5px solid #00ff00;
+      box-shadow: 0 0 20px #ff00ff;
+      z-index: 9000;
+      cursor: pointer;
+      user-select: none;
+      object-fit: cover;
+      pointer-events: auto;
+    }
+
+    /* 逃跑按鈕 */
+    #runaway-btn {
+      position: relative;
+      transition: left 0.08s, top 0.08s;
+    }
+
+    /* 假 Windows 95 彈窗 */
+    .fake-popup {
+      position: fixed;
+      width: 310px;
+      background: #c0c0c0;
+      border: 4px outset #ffffff;
+      box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.75);
+      z-index: 9500;
+      color: #000;
+      font-family: "新細明體", sans-serif;
+    }
+
+    .fake-popup-body {
+      padding: 12px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .fake-popup-body img {
+      width: 58px;
+      height: 58px;
+      object-fit: cover;
+      border: 3px inset #808080;
+    }
+
+    /* 滑鼠殘影 */
+    .cursor-trail {
+      position: fixed;
+      pointer-events: none;
+      z-index: 8888;
+      font-weight: bold;
+      font-size: 18px;
+      user-select: none;
+      transition: opacity 0.6s linear, transform 0.6s linear;
+    }
+
+    /* 窄螢幕排版照樣維持醜陋但可讀 */
+    @media (max-width: 760px) {
+      .retro-table, .retro-table tbody, .retro-table tr, .retro-table td {
+        display: block;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= 進入異次元警告結界 ================= -->
+  <div id="entry-gate">
+    <div class="gate-box">
+      <div class="win95-titlebar">
+        <span>⚠️ 嚴重精神污染警告 — CASPAR_POON.EXE</span>
+        <button class="win95-btn" onclick="enterVoid(false)">X</button>
+      </div>
+      <div class="gate-content">
+        <img src="./images/nostril_god.jpg" alt="潘紅澧入口凝視" />
+        <h2 style="color:#ff0000; margin:10px 0 4px; font-size:26px;">
+          警告！你即將進入<br>【潘紅澧 Caspar Poon】嘅異次元領域
+        </h2>
+        <p style="font-size:15px; color:#000080; font-weight:bold;">
+          本網頁包含：極致傷眼配色、1998 走音電子魔音、反重力爆炸頭、白襪穿窿機密、以及高濃度中二獵奇能量。
+        </p>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:14px;">
+          <button class="ugly-btn" onclick="enterVoid(true)">🔊 帶住走音 BGM 強行闖入！</button>
+          <button class="win95-btn" onclick="enterVoid(false)">🔇 靜音闖入 (驚耳聾)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= DVD 彈跳潘紅澧 ================= -->
+  <img id="dvd-caspar" src="./images/nostril_god.jpg" alt="彈跳潘紅澧" title="按我會叫！" />
+
+  <div id="curse-wrapper">
+    <!-- 頂部瘋狂跑馬燈 -->
+    <div class="marquee-strip">
+      <marquee scrollamount="12" behavior="scroll">
+        🚨 緊急通告 🚨 歡迎光臨 潘紅澧 CASPAR POON 全球唯一指定超醜獵奇官網 🛸 左腳白襪穿窿絕非意外 🧦 恭喜你成為第 999,999,999 位受害者 💀 請勿餵食野生潘紅澧 🍜
+      </marquee>
+    </div>
+    <div class="marquee-strip-2">
+      <marquee scrollamount="16" direction="right" behavior="alternate">
+        ★☆ 1998 最佳視覺傷害大獎得主 ☆★ 👁️👄👁️ CASPAR POON IS WATCHING YOU 👁️👄👁️ 施工中 🚧 永遠施工中 🚧
+      </marquee>
+    </div>
+
+    <div class="main-container">
+      <!-- WORDART 災難 HEADER -->
+      <div class="hero-header">
+        <div style="font-size:15px; background:#000; color:#0f0; display:inline-block; padding:2px 10px; border:2px solid #ff0;">
+          🚧 UNDER CONSTRUCTION SINCE 1997 🚧
+        </div>
+        <h1 class="wordart-title">★ 潘紅澧 CASPAR POON ★</h1>
+        <div class="sub-chaos">
+          <span class="blink">【宇宙奇行種編號 #CP-404】</span>
+          全港最具攻擊性配色之個人異次元總部
+        </div>
+      </div>
+
+      <!-- 獵奇控制面板 -->
+      <div class="control-bar">
+        <button class="ugly-btn" id="bgm-btn" onclick="toggleBGM()">🎵 開啟 1998 走音魔音 BGM</button>
+        <button class="ugly-btn" onclick="spawnPopup()">⚠️ 領取免費潘紅澧簽名襪窿</button>
+        <button class="ugly-btn" onclick="clearPopups()">🧹 一鍵清除彈窗地獄</button>
+        <button class="ugly-btn" onclick="summonClones()">🛸 召喚 10 隻潘紅澧分身</button>
+        <button class="ugly-btn" id="runaway-btn">❌ 關閉呢個醜網頁</button>
+
+        <div style="background:#000; color:#ff0; padding:6px 10px; border:3px ridge #0ff; font-size:14px;">
+          ☢️ 獵奇精神污染度：<span id="curse-val">100%</span>
+          <input id="curse-slider" type="range" min="0" max="100" value="0" oninput="updateCurse(this.value)" />
+        </div>
+      </div>
+
+      <!-- 主表格：左邊異常檔案 + 右邊七大獵奇生態館 -->
+      <table class="retro-table">
+        <tr>
+          <!-- 左側欄 -->
+          <td class="sidebar-cell">
+            <div style="text-align:center; background:#ff0000; color:#ffff00; font-weight:bold; padding:4px; margin-bottom:8px; border:3px dotted #00ff00;">
+              👽 檔案主體 (游標移上去會異變)
+            </div>
+            <img class="profile-avatar" src="./images/nostril_god.jpg" alt="潘紅澧大頭" onclick="playScream()" />
+
+            <div class="stat-box">
+              <div><span class="stat-label">姓名</span> 潘紅澧 (Caspar Poon)</div>
+              <div><span class="stat-label">物種</span> 人形自走迷因 / 太空茶記司令</div>
+              <div><span class="stat-label">危險等級</span> ★★★★★ (Keter 級傷眼)</div>
+              <div><span class="stat-label">必殺技</span> 仰角雙鼻孔凝視、0.3馬赫殘影亂舞</div>
+              <div><span class="stat-label">弱點</span> 左腳白襪腳趾公破洞</div>
+              <div><span class="stat-label">出沒地</span> 飯堂、電梯角落、外太空、你夢入面</div>
+              <div><span class="stat-label">口頭禪</span> 「嘘，唔好影我隻襪窿」</div>
+            </div>
+
+            <div style="background:#ffff00; color:#000; border:5px groove #ff00ff; padding:8px; margin-top:10px; text-align:center;">
+              <div style="font-weight:bold; color:#ff0000; font-size:17px;">👁️ 實時受害者計數器</div>
+              <div class="hit-counter" id="hit-counter">000042069</div>
+              <div style="font-size:12px; margin-top:4px; color:#000080;">(每刷新一次，世界就多一個人失明)</div>
+            </div>
+
+            <!-- 垂直跑馬燈 -->
+            <div style="background:#000; border:4px inset #00ffff; margin-top:10px; padding:6px; height:150px;">
+              <marquee direction="up" scrollamount="3" height="135" style="color:#00ff00; font-size:14px;">
+                ⚡ 最新消息：潘紅澧成功喺無重力環境下穿窿白襪。<br><br>
+                ⚡ 科學家至今無法解釋點解佢嘅頭髮可以違抗牛頓定律。<br><br>
+                ⚡ 戴咗粉紅格仔墨鏡之後，戰鬥力直接突破 9000。<br><br>
+                ⚡ 警告：喺凌晨 3:33 對住塊鏡講三次「Caspar Poon」，你會睇到佢跳房內驅魔舞。<br><br>
+                ⚡ 本網站榮獲《1999 眼睛最想報警大獎》金獎。
+              </marquee>
+            </div>
+          </td>
+
+          <!-- 右側主內容 -->
+          <td class="content-cell">
+            <h2 class="section-banner">🖼️ 潘紅澧七大絕密獵奇生態檔案 (滑鼠掃過解鎖異變)</h2>
+
+            <div class="gallery-grid">
+              <!-- 1 -->
+              <div class="specimen-card">
+                <div class="specimen-img-wrap fx-stretch">
+                  <img src="./images/nostril_god.jpg" alt="鼻孔俯視眾生" />
+                </div>
+                <div class="specimen-title">檔案 #01：鼻孔俯視眾生形態</div>
+                <div class="specimen-desc">
+                  以極限低炒角度審視地球螻蟻。據聞凝視雙鼻孔超過 8 秒，腦內會自動播放 Windows XP 關機音效。
+                </div>
+              </div>
+
+              <!-- 2 -->
+              <div class="specimen-card">
+                <div class="specimen-img-wrap fx-shake">
+                  <img src="./images/room_ritual.jpg" alt="房內驅魔儀式" />
+                </div>
+                <div class="specimen-title">檔案 #02：07:37 房內驅魔結界</div>
+                <div class="specimen-desc">
+                  高速殘影高達 0.3 馬赫！喺電風扇與動漫門簾見證之下，進行緊一場無人睇得明嘅清晨召喚儀式。
+                </div>
+              </div>
+
+              <!-- 3 -->
+              <div class="specimen-card">
+                <div class="specimen-img-wrap fx-spin">
+                  <img src="./images/canteen_hair.jpg" alt="飯堂反重力爆炸頭" />
+                </div>
+                <div class="specimen-title">檔案 #03：飯堂反重力爆炸頭</div>
+                <div class="specimen-desc">
+                  頭頂毛髮正式擺脫地球引力！手勢疑似正在施展「午市套餐自動免費加底」上古禁術。
+                </div>
+              </div>
+
+              <!-- 4 -->
+              <div class="specimen-card">
+                <div class="specimen-img-wrap fx-glitch">
+                  <img src="./images/pixel_swag.jpg" alt="粉紅格仔墨鏡" />
+                </div>
+                <div class="specimen-title">檔案 #04：8-Bit 墨鏡反揹書包</div>
+                <div class="specimen-desc">
+                  書包反揹前面 = 胸口物理裝甲 +999；粉紅像素墨鏡 = 尷尬免疫力 MAX，電梯內最強 Boss。
+                </div>
+              </div>
+
+              <!-- 5 -->
+              <div class="specimen-card">
+                <div class="specimen-img-wrap fx-zoom">
+                  <img src="./images/halftone_cryptid.jpg" alt="報紙油印未確認生物" />
+                </div>
+                <div class="specimen-title">檔案 #05：1987 報紙油印 UMA</div>
+                <div class="specimen-desc">
+                  以遠古 30 萬像素網點相機影到嘅野生潘紅澧，正處於「沉思宇宙」與「偷偷撩鼻」嘅量子疊加態。
+                </div>
+              </div>
+
+              <!-- 6 -->
+              <div class="specimen-card">
+                <div class="specimen-img-wrap fx-sock">
+                  <img src="./images/space_sock_hole.jpg" alt="太空人白襪穿窿" />
+                </div>
+                <div class="specimen-title">檔案 #06：登月機密—白襪穿窿</div>
+                <div class="specimen-desc">
+                  「噓——唔好同太空總署講！」左腳白襪腳趾公嗰個神秘黑洞，其實係星際透氣散熱推進口。
+                </div>
+              </div>
+
+              <!-- 7 -->
+              <div class="specimen-card" style="grid-column: 1 / -1;">
+                <div class="specimen-img-wrap fx-salute" style="height: 290px;">
+                  <img src="./images/space_salute.jpg" alt="銀河系最高司令官敬禮" style="object-position: center 20%;" />
+                </div>
+                <div class="specimen-title">檔案 #07：銀河系最高司令官致敬照 (鎮站之寶)</div>
+                <div class="specimen-desc" style="font-size:15px; text-align:center;">
+                  手抱太空頭盔，行最高規格軍禮！隨時準備代表地球發射升空，目標：去火星買凍檸茶走甜少冰。
+                </div>
+              </div>
+            </div>
+
+            <!-- 獵奇運程抽籤機 -->
+            <div class="oracle-box">
+              <div style="font-size:22px; font-weight:900; color:#00ff00;">
+                🔮 潘紅澧今日靈異占卜機 (超唔準) 🔮
+              </div>
+              <div id="oracle-output">按下掣，聽下宇宙奇行種潘紅澧今日對你嘅神諭...</div>
+              <button class="ugly-btn" onclick="rollOracle()">🎰 開始精神占卜！</button>
+            </div>
+
+            <!-- 1999 壞掉留言板 -->
+            <div class="guestbook-box">
+              <div class="win95-titlebar" style="margin:-12px -12px 10px -12px;">
+                <span>📝 潘紅澧留言板 (任何留言都會自動異變為火星文)</span>
+                <span>1999.04.01</span>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <input id="gb-name" type="text" placeholder="你嘅大名 (例如：路人甲)" style="padding:6px; border:3px inset #808080; flex:1; min-width:140px;" />
+                <input id="gb-msg" type="text" placeholder="留低你嘅遺言 / 讚美潘紅澧..." style="padding:6px; border:3px inset #808080; flex:2; min-width:200px;" />
+                <button class="win95-btn" onclick="postGuestbook()">📨 發射留言</button>
+              </div>
+              <div id="gb-list">
+                <div class="guestbook-entry">
+                  <b>🚀 銀河系外星人</b> (1998/12/31 23:59): 我睇完你隻白襪穿窿之後，架飛碟即刻死火。 <span style="background:#ff0000;color:#fff;padding:1px 4px;font-size:11px;">潘紅澧已讀不回</span>
+                </div>
+                <div class="guestbook-entry">
+                  <b>👁️ 眼科醫生</b> (2001/02/29 03:33): 多謝潘紅澧先生整呢個網頁，我間診所今日爆哂棚！ <span style="background:#ff0000;color:#fff;padding:1px 4px;font-size:11px;">潘紅澧已讀不回</span>
+                </div>
+              </div>
+            </div>
+          </td>
+        </tr>
+      </table>
+
+      <!-- 超醜頁尾徽章 -->
+      <div class="footer-badges">
+        <div style="margin-bottom:8px; font-size:16px; color:#ffff00;">
+          © 1998-2099 潘紅澧 CASPAR POON 異次元版權所有 (盜圖者白襪必穿窿)
+        </div>
+        <span class="retro-badge">🌐 Best Viewed in IE 4.0 (800x600)</span>
+        <span class="retro-badge" style="background:#800000;">🔥 Made with Notepad.exe & 精神病</span>
+        <span class="retro-badge" style="background:#006600;">🧦 100% 襪窿認證</span>
+        <span class="retro-badge" style="background:#660066;">☢️ 視覺傷害等級：核爆</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================
+    // 1. 進入結界門
+    // ============================================================
+    function enterVoid(withMusic) {
+      document.getElementById('entry-gate').style.display = 'none';
+      if (withMusic) {
+        toggleBGM(true);
+      }
+      setTimeout(() => spawnPopup("歡迎來到潘紅澧嘅異次元！\n你的雙眼已簽署免責聲明。"), 900);
+    }
+
+    // ============================================================
+    // 2. 1998 走音電子魔音合成器 (Web Audio API)
+    // ============================================================
+    let audioCtx = null;
+    let bgmTimer = null;
+    let bgmPlaying = false;
+
+    const cursedNotes = [
+      261.63, 277.18, 329.63, 311.13, 392.00, 466.16, 440.00,
+      523.25, 493.88, 369.99, 293.66, 622.25, 196.00, 587.33
+    ];
+    let noteIdx = 0;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playCursedBeep(freq, duration, type = 'square', vol = 0.08) {
+      ensureAudio();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      // 故意微走音
+      osc.frequency.setValueAtTime(freq + (Math.random() * 14 - 7), audioCtx.currentTime);
+      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+
+    function playScream() {
+      ensureAudio();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(180, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(980, audioCtx.currentTime + 0.18);
+      osc.frequency.exponentialRampToValueAtTime(120, audioCtx.currentTime + 0.42);
+      gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.45);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.45);
+    }
+
+    function toggleBGM(forceOn = false) {
+      const btn = document.getElementById('bgm-btn');
+      if (bgmPlaying && !forceOn) {
+        clearInterval(bgmTimer);
+        bgmPlaying = false;
+        btn.textContent = '🎵 開啟 1998 走音魔音 BGM';
+        return;
+      }
+      if (bgmPlaying) return;
+      ensureAudio();
+      bgmPlaying = true;
+      btn.textContent = '🔇 救命！快啲熄咗首魔音！';
+      bgmTimer = setInterval(() => {
+        const f = cursedNotes[noteIdx % cursedNotes.length];
+        const wave = noteIdx % 3 === 0 ? 'sawtooth' : 'square';
+        playCursedBeep(f, 0.22, wave, 0.06);
+        if (noteIdx % 4 === 0) {
+          playCursedBeep(f / 2, 0.3, 'triangle', 0.09);
+        }
+        noteIdx += Math.random() > 0.75 ? 2 : 1;
+      }, 210);
+    }
+
+    // ============================================================
+    // 3. DVD 彈跳潘紅澧大頭
+    // ============================================================
+    const dvd = document.getElementById('dvd-caspar');
+    let dx = 3.2, dy = 2.7;
+    let px = 80, py = 120;
+    const dvdImages = [
+      './images/nostril_god.jpg',
+      './images/pixel_swag.jpg',
+      './images/canteen_hair.jpg',
+      './images/space_salute.jpg',
+      './images/room_ritual.jpg'
+    ];
+    let dvdImgIndex = 0;
+
+    function animateDVD() {
+      const maxW = window.innerWidth - 95;
+      const maxH = window.innerHeight - 95;
+      px += dx;
+      py += dy;
+      let hit = false;
+      if (px <= 0 || px >= maxW) { dx = -dx; px = Math.max(0, Math.min(px, maxW)); hit = true; }
+      if (py <= 0 || py >= maxH) { dy = -dy; py = Math.max(0, Math.min(py, maxH)); hit = true; }
+      if (hit) {
+        dvdImgIndex = (dvdImgIndex + 1) % dvdImages.length;
+        dvd.src = dvdImages[dvdImgIndex];
+        dvd.style.borderColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+      }
+      dvd.style.left = px + 'px';
+      dvd.style.top = py + 'px';
+      requestAnimationFrame(animateDVD);
+    }
+    animateDVD();
+
+    dvd.addEventListener('click', () => {
+      playScream();
+      dvd.style.transform = 'scale(2.2, 0.5) rotate(180deg)';
+      setTimeout(() => { dvd.style.transform = ''; }, 350);
+      spawnPopup("你撳咗彈跳潘紅澧！\n佢而家行得好近你屋企門口！");
+    });
+
+    // ============================================================
+    // 4. 滑鼠獵奇殘影 (潘 / 紅 / 澧 / 👁️ / 🧦)
+    // ============================================================
+    const trailChars = ['潘', '紅', '澧', '👁️', '🧦', '🚀', '☢️', 'CP'];
+    let lastTrail = 0;
+    document.addEventListener('mousemove', (e) => {
+      const now = Date.now();
+      if (now - lastTrail < 55) return;
+      lastTrail = now;
+      const span = document.createElement('span');
+      span.className = 'cursor-trail';
+      span.textContent = trailChars[Math.floor(Math.random() * trailChars.length)];
+      span.style.left = (e.clientX + 8) + 'px';
+      span.style.top = (e.clientY + 8) + 'px';
+      span.style.color = `hsl(${Math.random() * 360}, 100%, 50%)`;
+      span.style.textShadow = '2px 2px #000';
+      document.body.appendChild(span);
+      requestAnimationFrame(() => {
+        span.style.opacity = '0';
+        span.style.transform = `translate(${Math.random()*50-25}px, ${-30 - Math.random()*30}px) rotate(${Math.random()*360}deg) scale(1.7)`;
+      });
+      setTimeout(() => span.remove(), 620);
+    });
+
+    // ============================================================
+    // 5. 精神污染濃度滑桿
+    // ============================================================
+    function updateCurse(val) {
+      const pct = 100 + Number(val) * 99;
+      document.getElementById('curse-val').textContent = pct + '%';
+      const hue = Number(val) * 3.6;
+      const sat = 100 + Number(val) * 4;
+      const con = 100 + Number(val) * 1.6;
+      const inv = val > 85 ? 'invert(100%)' : '';
+      const wrap = document.getElementById('curse-wrapper');
+      wrap.style.filter = `hue-rotate(${hue}deg) saturate(${sat}%) contrast(${con}%) ${inv}`;
+      if (val > 65) {
+        wrap.style.animation = 'shakeViolent 0.35s infinite';
+      } else {
+        wrap.style.animation = 'none';
+      }
+    }
+
+    // ============================================================
+    // 6. 假 Windows 95 彈窗地獄
+    // ============================================================
+    const popupMsgs = [
+      "⚠️ 嚴重錯誤：偵測到左腳白襪穿窿直徑正在擴大！",
+      "🛸 NASA 急電：請潘紅澧立即歸還太空頭盔！",
+      "👁️ 警告：你已經望咗潘紅澧嘅鼻孔超過法定上限！",
+      "🍜 飯堂阿姨提示：你個爆炸頭撞到天花板支光管！",
+      "🎉 恭喜！你抽中【免費幫潘紅澧補襪】終身會籍！",
+      "💀 系統記憶體不足，因為全部比 Caspar Poon 佔領咗！"
+    ];
+    const popupImgs = [
+      './images/space_sock_hole.jpg',
+      './images/nostril_god.jpg',
+      './images/room_ritual.jpg',
+      './images/halftone_cryptid.jpg',
+      './images/pixel_swag.jpg'
+    ];
+
+    function spawnPopup(customMsg) {
+      if (document.querySelectorAll('.fake-popup').length >= 12) return;
+      playCursedBeep(220 + Math.random() * 400, 0.14, 'square', 0.08);
+      const box = document.createElement('div');
+      box.className = 'fake-popup';
+      const x = Math.max(10, Math.random() * (window.innerWidth - 330));
+      const y = Math.max(10, Math.random() * (window.innerHeight - 190));
+      box.style.left = x + 'px';
+      box.style.top = y + 'px';
+      const msg = customMsg || popupMsgs[Math.floor(Math.random() * popupMsgs.length)];
+      const img = popupImgs[Math.floor(Math.random() * popupImgs.length)];
+      box.innerHTML = `
+        <div class="win95-titlebar">
+          <span>CASPAR_ALERT.EXE</span>
+          <button class="win95-btn" onclick="this.closest('.fake-popup').remove()">X</button>
+        </div>
+        <div class="fake-popup-body">
+          <img src="${img}" alt="popup" />
+          <div>${msg.replace(/\n/g, '<br>')}</div>
+        </div>
+        <div style="text-align:center; padding:0 10px 10px;">
+          <button class="win95-btn" onclick="this.closest('.fake-popup').remove()">收到 (跪謝)</button>
+          <button class="win95-btn" onclick="spawnPopup(); spawnPopup();">拒絕 (生多兩個)</button>
+        </div>
+      `;
+      document.body.appendChild(box);
+    }
+
+    function clearPopups() {
+      document.querySelectorAll('.fake-popup').forEach(el => el.remove());
+      document.querySelectorAll('.caspar-clone').forEach(el => el.remove());
+    }
+
+    // ============================================================
+    // 7. 召喚 10 隻漂浮旋轉分身
+    // ============================================================
+    function summonClones() {
+      playScream();
+      for (let i = 0; i < 10; i++) {
+        const img = document.createElement('img');
+        img.className = 'caspar-clone';
+        img.src = dvdImages[i % dvdImages.length];
+        img.style.position = 'fixed';
+        img.style.left = (Math.random() * 88) + 'vw';
+        img.style.top = (Math.random() * 82) + 'vh';
+        img.style.width = (55 + Math.random() * 65) + 'px';
+        img.style.height = img.style.width;
+        img.style.objectFit = 'cover';
+        img.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+        img.style.border = '4px dashed #ff00ff';
+        img.style.zIndex = '8500';
+        img.style.animation = `spinCrazy ${0.7 + Math.random() * 2}s linear infinite`;
+        img.title = '按我消滅分身';
+        img.onclick = () => { playCursedBeep(600, 0.1, 'sawtooth', 0.08); img.remove(); };
+        document.body.appendChild(img);
+      }
+    }
+
+    // ============================================================
+    // 8. 逃跑「關閉網頁」按鈕
+    // ============================================================
+    const runawayBtn = document.getElementById('runaway-btn');
+    function dodgeButton() {
+      const rx = (Math.random() * 260 - 130);
+      const ry = (Math.random() * 140 - 70);
+      runawayBtn.style.transform = `translate(${rx}px, ${ry}px) rotate(${Math.random()*30-15}deg)`;
+    }
+    runawayBtn.addEventListener('mouseenter', dodgeButton);
+    runawayBtn.addEventListener('click', () => {
+      spawnPopup("想走？無咁易！潘紅澧已經鎖死咗你個瀏覽器 (講笑)。");
+      dodgeButton();
+    });
+
+    // ============================================================
+    // 9. 靈異占卜機
+    // ============================================================
+    const prophecies = [
+      "【大凶但好笑】今日你嘅白襪將會無故穿一個直徑 1.5cm 嘅窿。",
+      "【宇宙大吉】你會喺茶餐廳遇到反重力爆炸頭，凍檸茶自動升級大杯。",
+      "【獵奇預警】今晚 07:37 你會忍唔住對住部電風扇跳神秘驅魔舞。",
+      "【8-Bit 幸運】今日反揹書包出街，防禦力 +999，但途人回頭率 +500%。",
+      "【太空神諭】銀河系司令官潘紅澧批准你今日合法發呆 3 小時。",
+      "【報紙網點詛咒】你今日影嘅所有自拍都會自動變成 1987 年油印報紙畫質。"
+    ];
+
+    function rollOracle() {
+      playScream();
+      const out = document.getElementById('oracle-output');
+      let ticks = 0;
+      const iv = setInterval(() => {
+        out.textContent = "🔮 正在連接潘紅澧腦電波... " + ['👁️','🧦','🚀','☢️','🍜'][ticks % 5];
+        ticks++;
+        if (ticks > 8) {
+          clearInterval(iv);
+          out.textContent = prophecies[Math.floor(Math.random() * prophecies.length)];
+        }
+      }, 90);
+    }
+
+    // ============================================================
+    // 10. 火星文異變留言板
+    // ============================================================
+    const weirdMarks = ['̷', '̸', '̴', '̶', '͙', '͚', '͛'];
+    function corruptText(str) {
+      return str.split('').map(ch => {
+        if (Math.random() > 0.55) {
+          return ch + weirdMarks[Math.floor(Math.random() * weirdMarks.length)];
+        }
+        return ch;
+      }).join('') + ' 👁️👄👁️🧦🚀';
+    }
+
+    function postGuestbook() {
+      const nameInput = document.getElementById('gb-name');
+      const msgInput = document.getElementById('gb-msg');
+      const name = (nameInput.value || '無名受害者').trim();
+      const msg = (msgInput.value || '潘紅澧好型（被迫打的）').trim();
+      const list = document.getElementById('gb-list');
+
+      const div = document.createElement('div');
+      div.className = 'guestbook-entry';
+      div.innerHTML = `<b>👽 ${name.replace(/</g,'&lt;')}</b> (剛剛異變): ${corruptText(msg.replace(/</g,'&lt;'))} <span style="background:#ff0000;color:#fff;padding:1px 4px;font-size:11px;">潘紅澧已讀不回</span>`;
+      list.prepend(div);
+      msgInput.value = '';
+      playCursedBeep(520, 0.16, 'square', 0.08);
+    }
+
+    // ============================================================
+    // 11. 壞掉嘅訪客計數器
+    // ============================================================
+    let hits = 42069;
+    setInterval(() => {
+      const el = document.getElementById('hit-counter');
+      if (Math.random() > 0.88) {
+        el.textContent = 'HELP ME!!';
+      } else {
+        hits += Math.floor(Math.random() * 19 - 5);
+        el.textContent = String(Math.max(0, hits)).padStart(9, '0');
+      }
+    }, 650);
+  </script>
+</body>
+</html>
