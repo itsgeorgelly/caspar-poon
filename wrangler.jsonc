@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "casparpoon",
+  "compatibility_date": "2026-12-17",
+  "routes": [
+    {
+      "pattern": "casparpoon.squarestudio.click",
+      "custom_domain": true
+    }
+  ],
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "."
+  }
+}

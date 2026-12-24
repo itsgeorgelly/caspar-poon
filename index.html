@@ -4,7 +4,139 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>★☆潘紅澧 CASPAR POON☆★ 異次元官方超醜獵奇個人主頁 (最佳解像度 800x600)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=Libre+Franklin:wght@400..600&family=Noto+Serif+TC:wght@400;600&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
   <style>
+    /* ============================================================
+       Square Studio (yhsgeo.com) 專屬 1.5s 開場動畫
+       ============================================================ */
+    .ss-intro, .ss-intro * {
+      cursor: default;
+    }
+    .ss-intro {
+      --p-inv-bg: #171716;
+      --p-inv-ink: #f4f1ea;
+      --p-inv-muted: #a19e95;
+      --font-display: "Source Serif 4", "Noto Serif TC", Georgia, serif;
+      --font-text: "Libre Franklin", "Noto Sans TC", system-ui, sans-serif;
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
+      display: grid;
+      place-items: center;
+      background: var(--p-inv-bg);
+      color: var(--p-inv-ink);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, visibility 0.65s;
+      will-change: transform, opacity;
+    }
+    .ss-intro.is-done {
+      transform: translateY(-100%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .ss-intro__inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      text-align: center;
+    }
+    .ss-intro__mark {
+      width: 72px;
+      height: 72px;
+      display: grid;
+      place-items: center;
+    }
+    .ss-intro__svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .ss-intro__outer {
+      stroke-dasharray: 200;
+      stroke-dashoffset: 200;
+      animation: ss-draw 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .ss-intro__diamond {
+      transform-origin: 36px 36px;
+      stroke-dasharray: 120;
+      stroke-dashoffset: 120;
+      animation: ss-draw 0.6s 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards, ss-diamond-settle 0.7s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .ss-intro__core {
+      transform-origin: 36px 36px;
+      animation: ss-core-in 0.5s 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .ss-intro__ticks {
+      animation: ss-fade-up 0.45s 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .ss-intro__title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.5vw, 3.25rem);
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+      margin: 0;
+      overflow: hidden;
+    }
+    .ss-intro__title span {
+      display: inline-block;
+      animation: ss-text-rise 0.65s 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .ss-intro__by {
+      font-family: var(--font-text);
+      font-size: 0.875rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--p-inv-muted);
+      margin: 0;
+      animation: ss-fade-up 0.55s 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .ss-intro__bar {
+      width: 140px;
+      height: 2px;
+      background: rgba(244, 241, 234, 0.18);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .ss-intro__bar::after {
+      content: "";
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: var(--p-inv-ink);
+      transform-origin: left center;
+      animation: ss-bar-fill 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes ss-draw {
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes ss-diamond-settle {
+      from { transform: rotate(25deg) scale(0.76); opacity: 0; }
+      to { transform: rotate(45deg) scale(1); opacity: 1; }
+    }
+    @keyframes ss-core-in {
+      from { transform: scale(0); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    @keyframes ss-text-rise {
+      from { transform: translateY(100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes ss-fade-up {
+      from { transform: translateY(8px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes ss-bar-fill {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ss-intro { display: none; }
+    }
+
     /* ============================================================
        極致醜陋 × 1998 GeoCities × 精神污染獵奇美學 CSS
        ============================================================ */
@@ -554,6 +686,25 @@
 </head>
 <body>
 
+  <!-- ================= Square Studio (yhsgeo.com) 專屬開場動畫 ================= -->
+  <div class="ss-intro" id="ss-intro" aria-hidden="true">
+    <div class="ss-intro__inner">
+      <div class="ss-intro__mark">
+        <svg class="ss-intro__svg" viewBox="0 0 72 72" fill="none">
+          <rect class="ss-intro__outer" x="11" y="11" width="50" height="50" rx="6" stroke="currentColor" stroke-width="2"/>
+          <rect class="ss-intro__diamond" x="23" y="23" width="26" height="26" rx="3" stroke="currentColor" stroke-width="1.6"/>
+          <rect class="ss-intro__core" x="31" y="31" width="10" height="10" rx="2" fill="currentColor"/>
+          <g class="ss-intro__ticks" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.55">
+            <path d="M36 4v5M36 63v5M4 36h5M63 36h5"/>
+          </g>
+        </svg>
+      </div>
+      <p class="ss-intro__title"><span>Square Studio</span></p>
+      <p class="ss-intro__by">by yhsgeo</p>
+      <div class="ss-intro__bar"></div>
+    </div>
+  </div>
+
   <!-- ================= 進入異次元警告結界 ================= -->
   <div id="entry-gate">
     <div class="gate-box">
@@ -788,6 +939,19 @@
   </div>
 
   <script>
+    // ============================================================
+    // 0. Square Studio (yhsgeo.com) 專屬開場動畫控制
+    // ============================================================
+    (function () {
+      var intro = document.getElementById('ss-intro');
+      if (intro) {
+        function finishIntro() { intro.classList.add('is-done'); }
+        var timer = setTimeout(finishIntro, 1350);
+        intro.addEventListener('click', function () { clearTimeout(timer); finishIntro(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { clearTimeout(timer); finishIntro(); } });
+      }
+    })();
+
     // ============================================================
     // 1. 進入結界門
     // ============================================================
