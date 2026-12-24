@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>潘紅澧 Caspar Poon — 個人紀錄</title>
-  <meta name="description" content="潘紅澧 Caspar Poon 的個人網頁，記錄日常、攝影與生活碎片。" />
+  <title>潘紅澧 Caspar Poon — 個人主頁</title>
+  <meta name="description" content="潘紅澧 Caspar Poon 的個人主頁，分享日常攝影與生活點滴。" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&family=Libre+Franklin:wght@400;500;600&family=Noto+Serif+TC:wght@400;600&family=Noto+Sans+TC:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=Libre+Franklin:wght@400;500;600&family=Noto+Serif+TC:wght@400;600&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
   <style>
     /* ============================================================
-       Square Studio (yhsgeo.com) 專屬 1.5s 開場動畫 (原汁原味保留)
+       Square Studio (yhsgeo.com) 專屬 1.5s 開場動畫
        ============================================================ */
     .ss-intro {
       --p-inv-bg: #171716;
@@ -20,7 +20,7 @@
       --font-text: "Libre Franklin", "Noto Sans TC", system-ui, sans-serif;
       position: fixed;
       inset: 0;
-      z-index: 999999;
+      z-index: 99999;
       display: grid;
       place-items: center;
       background: var(--p-inv-bg);
@@ -135,138 +135,45 @@
     }
 
     /* ============================================================
-       表層：極度正常、溫潤、高級嘅極簡個人網站美學
-       隨住往下深入（--depth 0 → 1），色調、氣壓與詭異感悄然滲透
+       100% 正常、乾淨、溫和嘅極簡個人主頁
        ============================================================ */
     :root {
       --bg: #ebe8e1;
-      --surface: #e2ded4;
-      --card: #f4f1ea;
+      --surface: #e0dcd2;
+      --card: #f5f2eb;
       --ink: #171716;
-      --muted: #5c5951;
+      --muted: #58554e;
       --border: rgba(23, 23, 22, 0.12);
-      --danger: #8b1414;
       --font-display: "Source Serif 4", "Noto Serif TC", Georgia, serif;
       --font-text: "Libre Franklin", "Noto Sans TC", system-ui, sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, monospace;
-      --depth: 0;
     }
 
     * { box-sizing: border-box; }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--ink);
       font-family: var(--font-text);
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
-      transition: background-color 1.4s ease, color 1.4s ease;
-      overflow-x: hidden;
-    }
-
-    /* 深度階段 1：微微陰沉 */
-    body.stage-uneasy {
-      --bg: #dcd7ce;
-      --surface: #cfc9be;
-      --card: #e5e0d7;
-      --muted: #4b4740;
-    }
-
-    /* 深度階段 2：詭異壓抑 */
-    body.stage-dread {
-      --bg: #141312;
-      --surface: #1d1b1a;
-      --card: #191817;
-      --ink: #ded9cf;
-      --muted: #8a8378;
-      --border: rgba(222, 217, 207, 0.11);
-    }
-
-    /* 深度階段 3：深淵 */
-    body.stage-abyss {
-      --bg: #070607;
-      --surface: #0f0d0e;
-      --card: #0c0a0b;
-      --ink: #cfc7bc;
-      --muted: #786d68;
-      --border: rgba(160, 26, 26, 0.25);
-    }
-
-    /* 反白隱藏文字彩蛋：表面完全睇唔到，一選取就出現血字 */
-    ::selection {
-      background: #7a0f0f;
-      color: #f6ecec;
-    }
-
-    .hidden-whisper {
-      color: var(--bg);
-      font-size: 0.78rem;
-      letter-spacing: 0.14em;
-      user-select: text;
-      display: block;
-      line-height: 1.2;
-      margin: 2px 0;
-      transition: color 1.4s ease;
-    }
-
-    /* 細微電影雜訊 + 漸暗暗角（隨深度加強） */
-    #grain-overlay {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 900;
-      opacity: 0;
-      background-image:
-        repeating-linear-gradient(
-          0deg,
-          rgba(0, 0, 0, 0.18) 0px,
-          rgba(0, 0, 0, 0.18) 1px,
-          transparent 1px,
-          transparent 3px
-        );
-      box-shadow: inset 0 0 180px rgba(0, 0, 0, 0.85);
-      transition: opacity 1.5s ease;
-    }
-
-    /* 潛意識單格閃現（極短、極低透明度） */
-    #subliminal-flash {
-      position: fixed;
-      inset: 0;
-      z-index: 950;
-      pointer-events: none;
-      opacity: 0;
-      background-size: cover;
-      background-position: center;
-      filter: grayscale(100%) contrast(260%) brightness(0.45);
-      mix-blend-mode: multiply;
-    }
-
-    body.stage-dread #subliminal-flash,
-    body.stage-abyss #subliminal-flash {
-      mix-blend-mode: screen;
-      filter: grayscale(100%) contrast(280%) brightness(0.32);
-    }
-
-    /* 頂部極簡導覽列 */
-    header.site-nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      backdrop-filter: blur(12px);
-      background: color-mix(in srgb, var(--bg) 82%, transparent);
-      border-bottom: 1px solid var(--border);
-      transition: background-color 1.2s ease, border-color 1.2s ease;
     }
 
     .wrap {
       max-width: 980px;
       margin: 0 auto;
       padding: 0 24px;
+    }
+
+    /* 導覽列 */
+    header.site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      background: rgba(235, 232, 225, 0.85);
+      border-bottom: 1px solid var(--border);
     }
 
     .nav-inner {
@@ -284,29 +191,20 @@
       color: var(--ink);
       text-decoration: none;
       font-family: var(--font-display);
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       letter-spacing: -0.01em;
     }
 
-    .brand-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 2px;
-      background: var(--ink);
-      display: inline-block;
-      transition: background-color 0.8s ease, box-shadow 0.8s ease;
-    }
-
-    body.stage-abyss .brand-dot {
-      background: #a61c1c;
-      box-shadow: 0 0 10px #a61c1c;
+    .brand-mark {
+      width: 22px;
+      height: 22px;
+      display: block;
     }
 
     .nav-links {
       display: flex;
-      gap: 24px;
-      align-items: center;
-      font-size: 0.9rem;
+      gap: 26px;
+      font-size: 0.92rem;
     }
 
     .nav-links a {
@@ -319,23 +217,9 @@
       color: var(--ink);
     }
 
-    #audio-toggle {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      padding: 5px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-      display: none;
-    }
-    #audio-toggle.is-visible { display: inline-flex; align-items: center; gap: 6px; }
-    #audio-toggle:hover { color: var(--ink); border-color: var(--ink); }
-
-    /* Hero 區：看似完全正常的文藝個人介紹 */
+    /* Hero */
     .hero {
-      padding: 84px 0 64px;
+      padding: 88px 0 72px;
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
       gap: 48px;
@@ -343,8 +227,7 @@
     }
 
     .eyebrow {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--muted);
@@ -353,7 +236,7 @@
 
     .hero h1 {
       font-family: var(--font-display);
-      font-size: clamp(2.2rem, 4.8vw, 3.5rem);
+      font-size: clamp(2.25rem, 4.8vw, 3.5rem);
       font-weight: 400;
       letter-spacing: -0.025em;
       line-height: 1.12;
@@ -364,56 +247,42 @@
       font-size: 1.05rem;
       color: var(--muted);
       margin: 0 0 28px;
-      max-width: 48ch;
+      max-width: 46ch;
     }
 
-    .hero-meta {
+    .hero-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 18px;
-      font-size: 0.84rem;
-      color: var(--muted);
-      border-top: 1px solid var(--border);
-      padding-top: 18px;
+      gap: 10px;
     }
 
-    .hero-portrait-frame {
-      position: relative;
-      border-radius: 10px;
-      overflow: hidden;
-      background: var(--surface);
+    .tag {
+      font-size: 0.82rem;
+      color: var(--ink);
+      background: var(--card);
       border: 1px solid var(--border);
-      aspect-ratio: 4 / 5;
+      padding: 5px 12px;
+      border-radius: 999px;
     }
 
-    .hero-portrait-frame img {
+    .hero-photo {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      aspect-ratio: 4 / 5;
+      box-shadow: 0 16px 40px rgba(23, 23, 22, 0.08);
+    }
+
+    .hero-photo img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center 20%;
-      filter: saturate(0.85) contrast(1.03);
-      transition: transform 8s ease, filter 2.5s ease;
+      display: block;
     }
 
-    .hero-portrait-frame:hover img {
-      transform: scale(1.06);
-      filter: grayscale(65%) contrast(1.25) brightness(0.85);
-    }
-
-    .hero-portrait-caption {
-      position: absolute;
-      left: 12px;
-      bottom: 12px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      padding: 4px 8px;
-      border-radius: 4px;
-      background: rgba(23, 23, 22, 0.72);
-      color: #f4f1ea;
-      letter-spacing: 0.04em;
-    }
-
-    /* 通用區塊 */
+    /* 區塊 */
     section.block {
       padding: 68px 0;
       border-top: 1px solid var(--border);
@@ -437,16 +306,15 @@
     }
 
     .section-sub {
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       color: var(--muted);
-      font-family: var(--font-mono);
     }
 
-    /* 關於我：看似正常履歷表，越看越不對勁 */
+    /* 關於我 */
     .profile-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
     }
 
     .profile-table tr {
@@ -455,7 +323,7 @@
 
     .profile-table th {
       text-align: left;
-      width: 190px;
+      width: 180px;
       padding: 15px 12px 15px 0;
       font-weight: 500;
       color: var(--muted);
@@ -467,17 +335,7 @@
       color: var(--ink);
     }
 
-    .uncanny-shift {
-      transition: color 0.6s ease;
-    }
-
-    .uncanny-shift.is-corrupted {
-      color: #9e1b1b;
-      font-family: var(--font-mono);
-      font-size: 0.88rem;
-    }
-
-    /* 生活相冊：表面乾淨攝影展，凝視或點擊會顯露異常 */
+    /* 相冊 */
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -492,176 +350,59 @@
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      transition: transform 0.35s ease, border-color 0.4s ease, background-color 1.2s ease;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
     .photo-card:hover {
       transform: translateY(-3px);
-      border-color: rgba(158, 27, 27, 0.45);
+      box-shadow: 0 12px 28px rgba(23, 23, 22, 0.08);
     }
 
     .photo-media {
-      position: relative;
       aspect-ratio: 4 / 3;
       overflow: hidden;
-      background: #0d0d0d;
+      background: var(--surface);
     }
 
     .photo-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: saturate(0.82) contrast(1.02);
-      transition: transform 3.8s cubic-bezier(0.22, 1, 0.36, 1), filter 1.2s ease;
+      display: block;
+      transition: transform 0.45s ease;
     }
 
-    .photo-card:hover .photo-media img,
-    .photo-card.is-tainted .photo-media img {
-      transform: scale(1.16);
-      filter: grayscale(88%) contrast(1.65) brightness(0.68);
-    }
-
-    .photo-card.is-tainted .photo-media::after {
-      content: "ANOMALY DETECTED";
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      letter-spacing: 0.08em;
-      padding: 2px 6px;
-      background: rgba(120, 12, 12, 0.82);
-      color: #f4eaea;
-      border-radius: 3px;
+    .photo-card:hover .photo-media img {
+      transform: scale(1.04);
     }
 
     .photo-body {
       padding: 15px 16px 18px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      flex: 1;
+      gap: 5px;
     }
 
     .photo-date {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.76rem;
       color: var(--muted);
     }
 
     .photo-title {
       font-family: var(--font-display);
       font-size: 1.06rem;
-      margin: 0;
       font-weight: 400;
+      margin: 0;
     }
 
     .photo-caption {
-      font-size: 0.86rem;
+      font-size: 0.87rem;
       color: var(--muted);
       margin: 0;
       line-height: 1.55;
-      transition: color 0.6s ease;
     }
 
-    .photo-card.is-tainted .photo-caption {
-      color: #b84444;
-    }
-
-    /* 日誌區：越往下讀越毛骨悚然 */
-    .journal-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .journal-item {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--card);
-      overflow: hidden;
-      transition: background-color 1.2s ease, border-color 0.4s ease;
-    }
-
-    .journal-trigger {
-      width: 100%;
-      background: transparent;
-      border: 0;
-      color: var(--ink);
-      padding: 18px 20px;
-      text-align: left;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      cursor: pointer;
-      font-family: inherit;
-    }
-
-    .journal-trigger-left {
-      display: flex;
-      align-items: baseline;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .journal-date {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--muted);
-      min-width: 96px;
-    }
-
-    .journal-title {
-      font-family: var(--font-display);
-      font-size: 1.08rem;
-    }
-
-    .journal-arrow {
-      font-family: var(--font-mono);
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-
-    .journal-content {
-      display: none;
-      padding: 0 20px 20px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.94rem;
-      line-height: 1.8;
-    }
-
-    .journal-item.is-open .journal-content {
-      display: block;
-    }
-
-    .redacted {
-      background: currentColor;
-      color: transparent;
-      padding: 0 4px;
-      border-radius: 2px;
-      cursor: pointer;
-      transition: all 0.5s ease;
-    }
-
-    .redacted:hover,
-    .redacted.is-revealed {
-      background: rgba(139, 20, 20, 0.25);
-      color: #c93838;
-    }
-
-    /* 鎖定異常檔案按鈕 */
-    .journal-item--locked {
-      border-style: dashed;
-      opacity: 0.72;
-    }
-    .journal-item--locked:hover {
-      opacity: 1;
-      border-color: #8b1414;
-    }
-
-    /* 聯絡區：會回應你的詭異留言框 */
+    /* 聯絡表單 */
     .contact-grid {
       display: grid;
       grid-template-columns: 1fr 1.1fr;
@@ -684,9 +425,8 @@
       background: var(--card);
       color: var(--ink);
       font-family: var(--font-text);
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       outline: none;
-      transition: border-color 0.2s, background-color 1.2s ease, color 1.2s ease;
     }
 
     .contact-form input:focus,
@@ -694,37 +434,32 @@
       border-color: var(--ink);
     }
 
-    .btn-minimal {
+    .btn-primary {
       align-self: flex-start;
-      padding: 10px 20px;
+      padding: 10px 22px;
       border-radius: 8px;
       border: 1px solid var(--ink);
       background: var(--ink);
-      color: var(--bg);
+      color: #f4f1ea;
       font-family: var(--font-text);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       cursor: pointer;
-      transition: opacity 0.2s ease, background-color 0.4s ease;
+      transition: opacity 0.2s ease;
     }
 
-    .btn-minimal:hover {
-      opacity: 0.85;
+    .btn-primary:hover { opacity: 0.85; }
+
+    #contact-status {
+      font-size: 0.88rem;
+      color: var(--muted);
+      min-height: 22px;
     }
 
-    #contact-reply {
-      font-family: var(--font-mono);
-      font-size: 0.84rem;
-      min-height: 24px;
-      color: #b83232;
-      margin-top: 6px;
-      line-height: 1.6;
-    }
-
-    /* 頁尾：藏住細微異常時鐘同深層入口 */
+    /* 頁尾 */
     footer.site-footer {
       border-top: 1px solid var(--border);
-      padding: 36px 0 54px;
-      font-size: 0.82rem;
+      padding: 36px 0 52px;
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
@@ -733,244 +468,62 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
     }
 
-    .secret-eye-btn {
-      background: transparent;
-      border: 0;
-      color: var(--muted);
-      opacity: 0.28;
-      cursor: pointer;
-      font-size: 0.9rem;
-      padding: 4px 8px;
-      transition: opacity 0.3s, color 0.3s;
-    }
-
-    .secret-eye-btn:hover {
-      opacity: 1;
-      color: #a61c1c;
-    }
-
-    /* ============================================================
-       相片放大檢視 Modal (包含「異常增強」功能)
-       ============================================================ */
-    .modal-backdrop {
+    /* 正常相片放大燈箱 */
+    .lightbox {
       position: fixed;
       inset: 0;
       z-index: 5000;
-      background: rgba(6, 6, 7, 0.88);
-      backdrop-filter: blur(8px);
+      background: rgba(23, 23, 22, 0.82);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 24px;
     }
 
-    .modal-backdrop.is-open {
-      display: flex;
-    }
+    .lightbox.is-open { display: flex; }
 
-    .modal-panel {
-      width: min(860px, 100%);
-      max-height: 90vh;
-      overflow-y: auto;
-      background: #121111;
-      color: #e6e1d8;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+    .lightbox-card {
+      background: var(--card);
+      color: var(--ink);
       border-radius: 12px;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-    }
-
-    .modal-img-stage {
-      position: relative;
-      background: #050505;
-      min-height: 320px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       overflow: hidden;
-    }
-
-    .modal-img-stage img {
+      max-width: 720px;
       width: 100%;
-      height: 100%;
-      max-height: 75vh;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .lightbox-card img {
+      width: 100%;
+      max-height: 68vh;
       object-fit: cover;
-      transition: filter 0.6s ease, transform 4s ease;
-    }
-
-    .modal-img-stage.is-enhanced img {
-      filter: grayscale(100%) contrast(240%) brightness(0.68);
-      transform: scale(1.38);
-    }
-
-    .modal-img-stage.is-enhanced::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.35) 0 1px, transparent 1px 3px),
-        radial-gradient(circle at center, transparent 35%, rgba(110, 8, 8, 0.42) 100%);
-      pointer-events: none;
-    }
-
-    .modal-info {
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-    }
-
-    .modal-code {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: #8f887d;
-    }
-
-    .modal-note {
-      font-size: 0.92rem;
-      line-height: 1.75;
-      color: #cfc8be;
-    }
-
-    .modal-secret-log {
-      display: none;
-      padding: 12px;
-      border-left: 2px solid #9e1b1b;
-      background: rgba(139, 20, 20, 0.12);
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: #e06a6a;
-      line-height: 1.65;
-    }
-
-    .modal-secret-log.is-visible {
       display: block;
+      background: #111;
     }
 
-    .modal-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .modal-btn {
-      padding: 8px 14px;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      background: transparent;
-      color: #e6e1d8;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      cursor: pointer;
-    }
-
-    .modal-btn:hover {
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    .modal-btn--danger {
-      border-color: rgba(180, 36, 36, 0.65);
-      color: #e87676;
-    }
-
-    /* ============================================================
-       最深層：ARCHIVE 0737 監視終端機 (Analog Horror 模式)
-       ============================================================ */
-    #abyss-terminal {
-      position: fixed;
-      inset: 0;
-      z-index: 10000;
-      background: #040404;
-      color: #c8c1b4;
-      display: none;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 24px;
-      font-family: var(--font-mono);
-      overflow-y: auto;
-    }
-
-    #abyss-terminal.is-active {
-      display: flex;
-    }
-
-    #abyss-terminal::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background: repeating-linear-gradient(
-        0deg,
-        rgba(0, 0, 0, 0.4) 0px,
-        rgba(0, 0, 0, 0.4) 1px,
-        transparent 1px,
-        transparent 3px
-      );
-    }
-
-    .cctv-shell {
-      width: min(820px, 100%);
-      border: 1px solid rgba(170, 28, 28, 0.45);
-      background: #090808;
-      padding: 22px;
-      position: relative;
-      box-shadow: 0 0 80px rgba(120, 10, 10, 0.28);
-    }
-
-    .cctv-top {
+    .lightbox-foot {
+      padding: 16px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.78rem;
-      color: #b83232;
-      margin-bottom: 14px;
-      letter-spacing: 0.08em;
+      gap: 16px;
     }
 
-    .rec-dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #d92626;
-      margin-right: 6px;
-      animation: recBlink 1s infinite;
-    }
-
-    @keyframes recBlink {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0.15; }
-    }
-
-    .cctv-feed {
-      position: relative;
-      height: 300px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: #000;
-      margin-bottom: 18px;
-    }
-
-    .cctv-feed img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: grayscale(100%) contrast(220%) brightness(0.55);
-      animation: cctvCreep 18s ease-in-out infinite alternate;
-    }
-
-    @keyframes cctvCreep {
-      0% { transform: scale(1.02) translate(0, 0); }
-      100% { transform: scale(1.28) translate(-1%, -3%); }
+    .lightbox-close {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--ink);
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.86rem;
     }
 
     /* ============================================================
-       突襲 Jumpscare 全螢幕層
+       毫無預警全螢幕 Jumpscare 層
        ============================================================ */
     #jumpscare-layer {
       position: fixed;
@@ -986,74 +539,41 @@
 
     #jumpscare-layer.is-firing {
       display: flex;
-      animation: jsFlashBg 0.09s steps(2) infinite;
+      animation: jsFlashBg 0.08s steps(2) infinite;
     }
 
     #jumpscare-img {
-      width: 112vw;
-      height: 112vh;
+      width: 114vw;
+      height: 114vh;
       object-fit: cover;
       object-position: center 35%;
-      filter: grayscale(100%) contrast(340%) brightness(0.95);
-      animation: jsViolent 0.07s infinite;
+      filter: grayscale(100%) contrast(360%) brightness(0.95);
+      animation: jsShake 0.065s infinite;
     }
 
     #jumpscare-layer.is-inverted #jumpscare-img {
-      filter: invert(100%) contrast(380%) saturate(400%);
+      filter: invert(100%) contrast(400%) saturate(450%);
     }
 
-    @keyframes jsViolent {
-      0%   { transform: scale(1.08) translate(-18px, 12px) rotate(-3deg); }
-      25%  { transform: scale(1.28) translate(22px, -16px) rotate(4deg); }
-      50%  { transform: scale(1.18) translate(-24px, -12px) rotate(-2deg); }
-      75%  { transform: scale(1.36) translate(16px, 20px) rotate(3deg); }
+    @keyframes jsShake {
+      0%   { transform: scale(1.08) translate(-20px, 14px) rotate(-3deg); }
+      25%  { transform: scale(1.30) translate(24px, -18px) rotate(4deg); }
+      50%  { transform: scale(1.20) translate(-26px, -14px) rotate(-2deg); }
+      75%  { transform: scale(1.38) translate(18px, 22px) rotate(3deg); }
       100% { transform: scale(1.12) translate(0, 0) rotate(0deg); }
     }
 
     @keyframes jsFlashBg {
       0%   { background: #000000; }
-      50%  { background: #5a0000; }
+      50%  { background: #6b0000; }
       100% { background: #140000; }
     }
 
-    .cctv-hud {
-      position: absolute;
-      inset: 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      pointer-events: none;
-      font-size: 0.74rem;
-      color: rgba(235, 228, 218, 0.78);
-      text-shadow: 0 0 6px #000;
-    }
-
-    .cctv-log {
-      font-size: 0.84rem;
-      line-height: 1.85;
-      color: #bdb5a8;
-      margin-bottom: 20px;
-      white-space: pre-line;
-    }
-
-    .cctv-log .red {
-      color: #d93b3b;
-    }
-
     @media (max-width: 820px) {
-      .hero, .contact-grid, .modal-panel {
+      .hero, .contact-grid, .gallery-grid {
         grid-template-columns: 1fr;
       }
-      .gallery-grid {
-        grid-template-columns: 1fr;
-      }
-      .hero {
-        padding: 48px 0 40px;
-      }
-      .nav-links {
-        gap: 14px;
-        font-size: 0.82rem;
-      }
+      .hero { padding: 48px 0 40px; }
     }
   </style>
 </head>
@@ -1078,58 +598,57 @@
     </div>
   </div>
 
-  <!-- 潛意識單格閃現 & 暗角雜訊 & 突襲 Jumpscare -->
-  <div id="grain-overlay" aria-hidden="true"></div>
-  <div id="subliminal-flash" aria-hidden="true"></div>
+  <!-- 毫無預警 Jumpscare 層 -->
   <div id="jumpscare-layer" aria-hidden="true">
     <img id="jumpscare-img" src="./images/nostril_god.jpg" alt="" />
   </div>
 
-  <!-- ================= 頂部極簡導覽列 ================= -->
+  <!-- ================= 導覽列 ================= -->
   <header class="site-nav">
     <div class="wrap nav-inner">
       <a class="brand" href="#top">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span id="brand-name">潘紅澧 Caspar Poon</span>
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="3" y="3" width="26" height="26" rx="5" fill="currentColor"/>
+          <rect x="9.5" y="9.5" width="13" height="13" rx="2" stroke="#ebe8e1" stroke-width="1.8" transform="rotate(45 16 16)"/>
+          <rect x="13.5" y="13.5" width="5" height="5" rx="1" fill="#ebe8e1"/>
+        </svg>
+        <span>潘紅澧 Caspar Poon</span>
       </a>
       <nav class="nav-links" aria-label="主導覽">
-        <a href="#about">關於</a>
-        <a href="#gallery">紀錄</a>
-        <a href="#journal">日誌</a>
+        <a href="#about">關於我</a>
+        <a href="#gallery">生活相冊</a>
         <a href="#contact">聯絡</a>
-        <button id="audio-toggle" type="button" title="開關環境低頻聲效">AUDIO: ON</button>
       </nav>
     </div>
   </header>
 
   <main id="top" class="wrap">
-    <!-- ================= HERO：表面完全正常的文青個人頁 ================= -->
+    <!-- ================= HERO ================= -->
     <section class="hero">
       <div>
-        <p class="eyebrow" id="hero-eyebrow">PERSONAL ARCHIVE · HONG KONG</p>
-        <h1 id="hero-heading">潘紅澧<br>Caspar Poon</h1>
-        <p class="hero-lead" id="hero-lead">
-          你好，我是潘紅澧。這裡整理了一些平時拍下的相片、零碎的生活觀察，以及對宇宙和日常的小紀錄。沒有什麼特別的企劃，只是想把普通的日子好好保存下來。
+        <p class="eyebrow">PERSONAL PORTFOLIO · HONG KONG</p>
+        <h1>潘紅澧<br>Caspar Poon</h1>
+        <p class="hero-lead">
+          你好，我是潘紅澧（Caspar Poon）。這裡是我用來記錄日常生活、校園點滴與隨手攝影的小空間，歡迎隨意逛逛。
         </p>
-        <span class="hidden-whisper">不要再往下滑了。這裡記錄的不是普通的日子。密碼是 0737。</span>
-        <div class="hero-meta">
-          <span>地點：香港</span>
-          <span>狀態：<span id="live-status">在線</span></span>
-          <span>最後更新：<span id="last-updated">2026.12.24</span></span>
+        <div class="hero-tags">
+          <span class="tag">香港學生</span>
+          <span class="tag">日常攝影</span>
+          <span class="tag">航天興趣</span>
+          <span class="tag">生活紀錄</span>
         </div>
       </div>
 
-      <div class="hero-portrait-frame" id="hero-portrait-box">
-        <img id="hero-portrait-img" src="./images/space_salute.jpg" alt="潘紅澧 Caspar Poon" />
-        <span class="hero-portrait-caption" id="hero-caption">IMG_0001.JPG</span>
+      <div class="hero-photo">
+        <img src="./images/space_salute.jpg" alt="潘紅澧 Caspar Poon" />
       </div>
     </section>
 
-    <!-- ================= 關於我：由正常慢慢滑向詭異 ================= -->
+    <!-- ================= 關於我 ================= -->
     <section class="block" id="about">
       <div class="section-head">
         <h2>關於我</h2>
-        <span class="section-sub" id="about-sub">PROFILE / 01</span>
+        <span class="section-sub">基本資料</span>
       </div>
 
       <table class="profile-table">
@@ -1138,317 +657,132 @@
           <td>潘紅澧（Caspar Poon）</td>
         </tr>
         <tr>
-          <th>居住地</th>
+          <th>地點</th>
           <td>香港</td>
         </tr>
         <tr>
           <th>興趣</th>
-          <td>太空探索、隨手拍照、觀察身邊的人與環境</td>
+          <td>太空探索、隨手拍照、聽音樂、和朋友發掘美食</td>
         </tr>
         <tr>
-          <th>日常作息</th>
-          <td><span class="uncanny-shift" data-normal="早上七點半左右起床，喜歡在房間聽音樂。" data-creepy="每日 07:37 準時站在房門前靜止。已經連續 114 天沒有閉眼。">早上七點半左右起床，喜歡在房間聽音樂。</span></td>
-        </tr>
-        <tr>
-          <th>體溫與狀態</th>
-          <td><span class="uncanny-shift" data-normal="良好，偶爾熬夜。" data-creepy="36.1°C（自 2026 年 12 月起不再隨室溫變化）。">良好，偶爾熬夜。</span></td>
-        </tr>
-        <tr>
-          <th>目前位置</th>
-          <td><span class="uncanny-shift" data-normal="通常在學校、飯堂或家裡。" data-creepy="在你身後約 1.8 公尺處。請勿突然轉頭。">通常在學校、飯堂或家裡。</span></td>
+          <th>自我介紹</th>
+          <td>平時喜歡用手機記錄身邊有趣和輕鬆的瞬間，無論是飯堂午飯、放學黃昏，還是參觀展覽，都希望把開心的回憶留下來。</td>
         </tr>
       </table>
-      <span class="hidden-whisper">如果你正在選取這段文字，代表你已經察覺到不對勁了。</span>
     </section>
 
-    <!-- ================= 生活紀錄相冊：凝視或點擊會顯露異常 ================= -->
+    <!-- ================= 生活相冊 ================= -->
     <section class="block" id="gallery">
       <div class="section-head">
-        <h2>生活紀錄</h2>
-        <span class="section-sub" id="gallery-sub">7 PHOTOGRAPHS · 點擊可放大檢視</span>
+        <h2>生活相冊</h2>
+        <span class="section-sub">點擊相片可放大瀏覽</span>
       </div>
 
-      <div class="gallery-grid" id="gallery-grid">
-        <!-- 1 -->
-        <article class="photo-card"
-          data-img="./images/canteen_hair.jpg"
-          data-code="FILE_01 / CANTEEN"
-          data-title="飯堂午後"
-          data-normal="午飯時間和朋友在飯堂聊天，頭髮被風吹得有點亂。"
-          data-creepy="現場檢驗：當日飯堂內共有 14 人，所有背景人物的視線均刻意避開鏡頭中心。只有個體本體正隔著螢幕注視觀察者。"
-          data-secret="【補充紀錄】把背景左側穿白衣的人放大後，他的影子方向與天花板燈管完全相反。這張相片在相機記憶卡裡無法被刪除。">
-          <div class="photo-media">
-            <img src="./images/canteen_hair.jpg" alt="飯堂午後" />
-          </div>
+      <div class="gallery-grid">
+        <article class="photo-card" data-img="./images/canteen_hair.jpg" data-title="飯堂午後" data-caption="午飯時間和同學在飯堂聊天，頭髮被風吹得有點亂。">
+          <div class="photo-media"><img src="./images/canteen_hair.jpg" alt="飯堂午後" /></div>
           <div class="photo-body">
             <span class="photo-date">2025.11.14</span>
             <h3 class="photo-title">飯堂午後</h3>
-            <p class="photo-caption">午飯時間和朋友在飯堂聊天，頭髮被風吹得有點亂。</p>
+            <p class="photo-caption">午飯時間和同學在飯堂聊天，頭髮被風吹得有點亂。</p>
           </div>
         </article>
 
-        <!-- 2 -->
-        <article class="photo-card"
-          data-img="./images/nostril_god.jpg"
-          data-code="FILE_02 / ROOFTOP"
-          data-title="黃昏的天台"
-          data-normal="放學後在天台吹風，隨手用低角度自拍了一張。"
-          data-creepy="仰角紀錄：請勿直視鏡頭超過五秒。你剛才眨眼的那 0.2 秒內，畫面裡的他微微低下了頭。"
-          data-secret="【補充紀錄】背後的金屬牌寫著鏡像文字。原圖 EXIF 顯示拍攝時間是 03:33 AM，但天空卻是傍晚的藍色。">
-          <div class="photo-media">
-            <img src="./images/nostril_god.jpg" alt="黃昏的天台" />
-          </div>
+        <article class="photo-card" data-img="./images/nostril_god.jpg" data-title="黃昏的天台" data-caption="放學後在天台吹風，隨手拍了一張低角度自拍。">
+          <div class="photo-media"><img src="./images/nostril_god.jpg" alt="黃昏的天台" /></div>
           <div class="photo-body">
             <span class="photo-date">2025.12.02</span>
             <h3 class="photo-title">黃昏的天台</h3>
-            <p class="photo-caption">放學後在天台吹風，隨手用低角度自拍了一張。</p>
+            <p class="photo-caption">放學後在天台吹風，隨手拍了一張低角度自拍。</p>
           </div>
         </article>
 
-        <!-- 3 -->
-        <article class="photo-card"
-          data-img="./images/room_ritual.jpg"
-          data-code="FILE_03 / 07:37"
-          data-title="早上的房間"
-          data-normal="07:37 準備出門前拍的短片截圖，當時動作太快有點模糊。"
-          data-creepy="【異常影格 07:37】這段 25 秒影片原本對著空房拍攝。重播第 4 次時，門框內出現了高速震動的輪廓。背景電風扇並未插電。"
-          data-secret="【關鍵線索】影格左上角時間：7:37。此時間點為檔案室解鎖密鑰（0737）。如果你現在聽到風扇聲，請立即關閉分頁。">
-          <div class="photo-media">
-            <img src="./images/room_ritual.jpg" alt="早上的房間" />
-          </div>
+        <article class="photo-card" data-img="./images/room_ritual.jpg" data-title="早晨出門前" data-caption="早上準備出門前拍的動態截圖，動作太快有點模糊。">
+          <div class="photo-media"><img src="./images/room_ritual.jpg" alt="早晨出門前" /></div>
           <div class="photo-body">
-            <span class="photo-date">07:37 · 1 分鐘前</span>
-            <h3 class="photo-title">早上的房間</h3>
-            <p class="photo-caption">07:37 準備出門前拍的短片截圖，當時動作太快有點模糊。</p>
+            <span class="photo-date">2026.01.08</span>
+            <h3 class="photo-title">早晨出門前</h3>
+            <p class="photo-caption">早上準備出門前拍的動態截圖，動作太快有點模糊。</p>
           </div>
         </article>
 
-        <!-- 4 -->
-        <article class="photo-card"
-          data-img="./images/pixel_swag.jpg"
-          data-code="FILE_04 / ELEVATOR"
-          data-title="電梯裡"
-          data-normal="戴了新買的像素墨鏡，等電梯時靠在牆邊拍的。"
-          data-creepy="電梯停在 14 樓已經 47 分鐘。墨鏡後面沒有眼球反光。反揹在胸前的書包裡，有東西正在規律地敲打拉鍊。"
-          data-secret="【補充紀錄】這棟大廈最高只有 12 樓。大樓管理處表示當天從未有人進入該部電梯。">
-          <div class="photo-media">
-            <img src="./images/pixel_swag.jpg" alt="電梯裡" />
-          </div>
+        <article class="photo-card" data-img="./images/pixel_swag.jpg" data-title="電梯自拍" data-caption="戴上新買的粉紅像素墨鏡，搭電梯時順手留念。">
+          <div class="photo-media"><img src="./images/pixel_swag.jpg" alt="電梯自拍" /></div>
           <div class="photo-body">
             <span class="photo-date">2026.01.19</span>
-            <h3 class="photo-title">電梯裡</h3>
-            <p class="photo-caption">戴了新買的像素墨鏡，等電梯時靠在牆邊拍的。</p>
+            <h3 class="photo-title">電梯自拍</h3>
+            <p class="photo-caption">戴上新買的粉紅像素墨鏡，搭電梯時順手留念。</p>
           </div>
         </article>
 
-        <!-- 5 -->
-        <article class="photo-card"
-          data-img="./images/halftone_cryptid.jpg"
-          data-code="FILE_05 / 1987_PRINT"
-          data-title="舊底片掃描"
-          data-normal="朋友用復古濾鏡在遠處幫我拍的，顆粒感很重。"
-          data-creepy="1987 年本地報紙失蹤版網點復原件。潘紅澧出生於 2000 年代，但這張 1987 年的舊照片裡已經有他。"
-          data-secret="【補充紀錄】畫面中的他正把手貼在臉側，像是在確認這張五官有沒有位移。照片左下角的白色缺口是被剪掉的另一名目擊者。">
-          <div class="photo-media">
-            <img src="./images/halftone_cryptid.jpg" alt="舊底片掃描" />
-          </div>
+        <article class="photo-card" data-img="./images/halftone_cryptid.jpg" data-title="復古濾鏡隨拍" data-caption="朋友在遠處用復古網點效果幫我拍的照片。">
+          <div class="photo-media"><img src="./images/halftone_cryptid.jpg" alt="復古濾鏡隨拍" /></div>
           <div class="photo-body">
-            <span class="photo-date">1987.??.??</span>
-            <h3 class="photo-title">舊底片掃描</h3>
-            <p class="photo-caption">朋友用復古濾鏡在遠處幫我拍的，顆粒感很重。</p>
+            <span class="photo-date">2026.02.11</span>
+            <h3 class="photo-title">復古濾鏡隨拍</h3>
+            <p class="photo-caption">朋友在遠處用復古網點效果幫我拍的照片。</p>
           </div>
         </article>
 
-        <!-- 6 -->
-        <article class="photo-card"
-          data-img="./images/space_sock_hole.jpg"
-          data-code="FILE_06 / WHITE_SOCK"
-          data-title="太空展體驗"
-          data-normal="去參觀航天展，穿了太空衣拍照，沒注意到襪子破了個小洞。"
-          data-creepy="「噓。」不要放大看他左腳白襪的破洞。裡面不是皮膚，而是另一道從黑暗裡往外窺視的視線。"
-          data-secret="【補充紀錄】工作人員回憶，這套白色太空衣當天一直在展櫃裡上鎖。他們不知道是誰把衣服拿出來穿上的。">
-          <div class="photo-media">
-            <img src="./images/space_sock_hole.jpg" alt="太空展體驗" />
-          </div>
+        <article class="photo-card" data-img="./images/space_sock_hole.jpg" data-title="航天展體驗" data-caption="參觀太空展覽時穿了太空衣拍照，是個很難忘的體驗。">
+          <div class="photo-media"><img src="./images/space_sock_hole.jpg" alt="航天展體驗" /></div>
           <div class="photo-body">
             <span class="photo-date">2026.03.08</span>
-            <h3 class="photo-title">太空展體驗</h3>
-            <p class="photo-caption">去參觀航天展，穿了太空衣拍照，沒注意到襪子破了個小洞。</p>
+            <h3 class="photo-title">航天展體驗</h3>
+            <p class="photo-caption">參觀太空展覽時穿了太空衣拍照，是個很難忘的體驗。</p>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- ================= 個人日誌：層層遞進的心理恐怖 ================= -->
-    <section class="block" id="journal">
-      <div class="section-head">
-        <h2>日誌</h2>
-        <span class="section-sub">JOURNAL · 點擊展開閱讀</span>
-      </div>
-
-      <div class="journal-list">
-        <div class="journal-item">
-          <button class="journal-trigger" type="button">
-            <span class="journal-trigger-left">
-              <span class="journal-date">2026.12.18</span>
-              <span class="journal-title">整理房間與舊照片</span>
-            </span>
-            <span class="journal-arrow">+</span>
-          </button>
-          <div class="journal-content">
-            <p>今天把電腦裡的舊照片整理了一遍，順便做了這個小網站。天氣開始轉涼，房間的窗戶關緊了還是會有一點點風聲。早點睡。</p>
-          </div>
-        </div>
-
-        <div class="journal-item">
-          <button class="journal-trigger" type="button">
-            <span class="journal-trigger-left">
-              <span class="journal-date">2026.12.20</span>
-              <span class="journal-title">鏡子裡的延遲</span>
-            </span>
-            <span class="journal-arrow">+</span>
-          </button>
-          <div class="journal-content">
-            <p>昨晚刷牙時發生了一件很奇怪的事。我把牙刷放下之後，鏡子裡的「我」大概過了半秒才跟著把手放下。</p>
-            <p>應該是太累了。但我後來盯著鏡子看了十分鐘，發現鏡子裡那個人<span class="redacted">其實一直都在笑，而我沒有</span>。</p>
-          </div>
-        </div>
-
-        <div class="journal-item">
-          <button class="journal-trigger" type="button">
-            <span class="journal-trigger-left">
-              <span class="journal-date">2026.12.22</span>
-              <span class="journal-title">天花板上的腳步聲</span>
-            </span>
-            <span class="journal-arrow">+</span>
-          </button>
-          <div class="journal-content">
-            <p>凌晨 03:33，天花板傳來很輕、赤腳踩在地板上的聲音，一來一回，像是有人在房間正上方踱步。</p>
-            <p>問題是我住在頂樓。上面只有鎖死的天台，和<span class="redacted">一個穿著破洞白襪的人</span>。</p>
-          </div>
-        </div>
-
-        <div class="journal-item" id="journal-meta-entry">
-          <button class="journal-trigger" type="button">
-            <span class="journal-trigger-left">
-              <span class="journal-date">2026.12.24</span>
-              <span class="journal-title">有人正在看這個頁面</span>
-            </span>
-            <span class="journal-arrow">+</span>
-          </button>
-          <div class="journal-content">
-            <p id="visitor-creep-text">正在讀取觀察者資料...</p>
-            <p style="color:#a63232; font-family:var(--font-mono); font-size:0.84rem;">
-              你已經往下讀得太深了。現在把頁面關掉還來得及——或者，直接按下鍵盤上的「0737」。
-            </p>
-          </div>
-        </div>
-
-        <!-- 隱藏深層入口：連點 5 次解鎖 -->
-        <div class="journal-item journal-item--locked" id="locked-archive-item">
-          <button class="journal-trigger" type="button" id="locked-archive-btn">
-            <span class="journal-trigger-left">
-              <span class="journal-date">07:37:??</span>
-              <span class="journal-title" id="locked-title">[已損毀檔案] — 無法開啟</span>
-            </span>
-            <span class="journal-arrow" id="locked-counter">LOCKED</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= 聯絡我：看似正常表單，實際會詭異回應 ================= -->
+    <!-- ================= 聯絡 ================= -->
     <section class="block" id="contact">
       <div class="section-head">
-        <h2>聯絡與留言</h2>
-        <span class="section-sub">CONTACT</span>
+        <h2>聯絡我</h2>
+        <span class="section-sub">歡迎留言交流</span>
       </div>
 
       <div class="contact-grid">
         <div>
           <p style="margin-top:0; color:var(--muted);">
-            如果你想找我聊天、交流攝影，或者對這頁面的任何紀錄有疑問，可以在這裡留下訊息。我看到的時候會回覆你。
-          </p>
-          <span class="hidden-whisper">不要相信回覆你的人。潘紅澧已經三天沒有碰過鍵盤了。</span>
-          <p style="font-family:var(--font-mono); font-size:0.8rem; color:var(--muted); margin-top:20px;">
-            DOMAIN: casparpoon.squarestudio.click<br>
-            NODE: <span id="node-status">NORMAL</span>
+            如果你想認識我、交流攝影或任何想法，歡迎在右邊留下訊息，我看到後會盡快回覆。
           </p>
         </div>
 
         <form class="contact-form" id="contact-form">
-          <input id="c-name" type="text" placeholder="你的名字" autocomplete="off" />
-          <textarea id="c-msg" rows="4" placeholder="想說的話..."></textarea>
-          <button class="btn-minimal" type="submit">送出訊息</button>
-          <div id="contact-reply"></div>
+          <input id="c-name" type="text" placeholder="你的名字" required />
+          <textarea id="c-msg" rows="4" placeholder="想說的話..." required></textarea>
+          <button class="btn-primary" type="submit">送出訊息</button>
+          <div id="contact-status"></div>
         </form>
       </div>
     </section>
   </main>
 
-  <!-- ================= 頁尾：異常時鐘 + 秘密之眼 ================= -->
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <div>© 2026 潘紅澧 Caspar Poon · Hosted via Square Studio</div>
-      <div style="display:flex; align-items:center; gap:14px; font-family:var(--font-mono);">
-        <span id="live-clock">--:--:--</span>
-        <button class="secret-eye-btn" id="secret-eye-btn" type="button" title="不要按">◉</button>
-      </div>
+      <div>© 2026 潘紅澧 Caspar Poon</div>
+      <div>Powered by Square Studio</div>
     </div>
   </footer>
 
-  <!-- ================= 相片檢視 + 異常增強 Modal ================= -->
-  <div class="modal-backdrop" id="photo-modal" role="dialog" aria-modal="true">
-    <div class="modal-panel">
-      <div class="modal-img-stage" id="modal-img-stage">
-        <img id="modal-img" src="" alt="" />
-      </div>
-      <div class="modal-info">
+  <!-- 正常相片放大燈箱 -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-card">
+      <img id="lb-img" src="" alt="" />
+      <div class="lightbox-foot">
         <div>
-          <div class="modal-code" id="modal-code">FILE_00</div>
-          <h3 id="modal-title" style="font-family:var(--font-display); font-weight:400; font-size:1.5rem; margin:8px 0 12px;">標題</h3>
-          <p class="modal-note" id="modal-note"></p>
-          <div class="modal-secret-log" id="modal-secret-log"></div>
+          <strong id="lb-title"></strong>
+          <div id="lb-caption" style="font-size:0.86rem; color:var(--muted);"></div>
         </div>
-        <div class="modal-actions">
-          <button class="modal-btn modal-btn--danger" id="enhance-btn" type="button">檢視異常影格 (ENHANCE)</button>
-          <button class="modal-btn" id="close-modal-btn" type="button">關閉</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= 最深層：ARCHIVE 0737 監視終端 ================= -->
-  <div id="abyss-terminal" aria-hidden="true">
-    <div class="cctv-shell">
-      <div class="cctv-top">
-        <span><span class="rec-dot"></span>REC · CAM-01 // ARCHIVE 0737</span>
-        <span id="cctv-clock">07:37:00</span>
-      </div>
-      <div class="cctv-feed">
-        <img id="cctv-img" src="./images/room_ritual.jpg" alt="CAM-01" />
-        <div class="cctv-hud">
-          <div style="display:flex; justify-content:space-between;">
-            <span>SUBJECT: CASPAR POON (潘紅澧)</span>
-            <span>STATUS: BREACHED</span>
-          </div>
-          <div style="display:flex; justify-content:space-between;">
-            <span id="cctv-viewer-spec">OBSERVER: DETECTING...</span>
-            <span>DISTANCE: 1.4M</span>
-          </div>
-        </div>
-      </div>
-      <div class="cctv-log" id="cctv-log"></div>
-      <div style="display:flex; gap:12px; flex-wrap:wrap;">
-        <button class="modal-btn modal-btn--danger" id="switch-cam-btn" type="button">切換鏡頭 (CAM 01 / 02 / 03)</button>
-        <button class="modal-btn" id="exit-abyss-btn" type="button">強制切斷連線（返回表層）</button>
+        <button class="lightbox-close" id="lb-close" type="button">關閉</button>
       </div>
     </div>
   </div>
 
   <script>
     /* ============================================================
-       0. Square Studio (yhsgeo.com) 專屬開場動畫
+       1. Square Studio (yhsgeo.com) 專屬開場動畫
        ============================================================ */
     (function () {
       var intro = document.getElementById('ss-intro');
@@ -1463,107 +797,74 @@
     })();
 
     /* ============================================================
-       1. DevTools 隱藏彩蛋（比打開 F12 嘅人嚇一跳）
+       2. 正常相片燈箱 & 正常聯絡表單
        ============================================================ */
-    console.log(
-      "%c[ARCHIVE 0737] 你以為打開開發者工具就安全了嗎？\n%c潘紅澧正在這頁面的更深處看著你。試試看直接輸入 0737。",
-      "color:#b81d1d; font-size:15px; font-weight:bold; font-family:monospace;",
-      "color:#888; font-size:12px; font-family:monospace;"
-    );
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbTitle = document.getElementById('lb-title');
+    const lbCaption = document.getElementById('lb-caption');
+    let photoClicks = 0;
+
+    document.querySelectorAll('.photo-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        unlockAudio();
+        photoClicks++;
+        lbImg.src = card.dataset.img;
+        lbTitle.textContent = card.dataset.title;
+        lbCaption.textContent = card.dataset.caption;
+        lb.classList.add('is-open');
+
+        // 睇到第 2 張相嗰陣，專心睇緊相 1 秒後突然嚇佢一跳
+        if (photoClicks === 2) {
+          setTimeout(() => {
+            if (lb.classList.contains('is-open')) fireJumpscare();
+          }, 950);
+        }
+      });
+    });
+
+    document.getElementById('lb-close').addEventListener('click', () => lb.classList.remove('is-open'));
+    lb.addEventListener('click', (e) => { if (e.target === lb) lb.classList.remove('is-open'); });
+
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      unlockAudio();
+      document.getElementById('contact-status').textContent = '已收到你的訊息，多謝你的聯絡！';
+      e.target.reset();
+      setTimeout(() => fireJumpscare(), 1100);
+    });
 
     /* ============================================================
-       2. 低頻心理恐怖環境音 (Web Audio API - 首次互動後低聲啟動)
+       3. 無預警隨機 Jumpscare 系統（完全隱藏，毫無先兆）
        ============================================================ */
     let audioCtx = null;
-    let droneGain = null;
-    let audioEnabled = false;
-    let audioMuted = false;
-    const audioBtn = document.getElementById('audio-toggle');
-
-    function initHorrorAudio() {
-      if (audioCtx) {
-        if (audioCtx.state === 'suspended' && !audioMuted) audioCtx.resume();
-        return;
+    function unlockAudio() {
+      if (!audioCtx) {
+        try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
       }
-      try {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc1 = audioCtx.createOscillator();
-        const osc2 = audioCtx.createOscillator();
-        const filter = audioCtx.createBiquadFilter();
-        droneGain = audioCtx.createGain();
-
-        osc1.type = 'sine';
-        osc1.frequency.value = 54;
-        osc2.type = 'triangle';
-        osc2.frequency.value = 55.6; // 微弱拍頻，造成壓迫感
-
-        filter.type = 'lowpass';
-        filter.frequency.value = 140;
-
-        droneGain.gain.value = 0.0001;
-
-        osc1.connect(filter);
-        osc2.connect(filter);
-        filter.connect(droneGain);
-        droneGain.connect(audioCtx.destination);
-
-        osc1.start();
-        osc2.start();
-        audioEnabled = true;
-      } catch (e) {}
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
     }
 
-    function setDroneLevel(level) {
-      if (!audioCtx || !droneGain || audioMuted) return;
-      droneGain.gain.setTargetAtTime(Math.max(0.0001, level), audioCtx.currentTime, 0.8);
-    }
+    ['pointerdown', 'keydown', 'touchstart'].forEach((evt) => {
+      document.addEventListener(evt, unlockAudio, { passive: true });
+    });
 
-    function playSubtleGlitchSound() {
-      if (!audioCtx || audioMuted) return;
-      try {
-        const osc = audioCtx.createOscillator();
-        const g = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(110, audioCtx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(38, audioCtx.currentTime + 0.35);
-        g.gain.setValueAtTime(0.045, audioCtx.currentTime);
-        g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.38);
-        osc.connect(g);
-        g.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.4);
-      } catch (e) {}
-    }
-
-    /* ============================================================
-       突襲 Jumpscare 引擎（刺耳尖嘯 + 爆裂雜訊 + 全螢幕狂閃）
-       ============================================================ */
-    const jsLayer = document.getElementById('jumpscare-layer');
-    const jsImg = document.getElementById('jumpscare-img');
-    const jsFrames = [
-      './images/nostril_god.jpg',
-      './images/room_ritual.jpg',
-      './images/halftone_cryptid.jpg',
-      './images/nostril_god.jpg'
-    ];
-    let lastJumpscareTime = 0;
-    let jumpscareActive = false;
-
-    function playJumpscareAudio() {
-      initHorrorAudio();
-      if (!audioCtx || audioMuted) return;
+    function playScream() {
+      unlockAudio();
+      if (!audioCtx) return;
       try {
         const now = audioCtx.currentTime;
         const dur = 1.05;
 
-        // 1. 刺耳不協和金屬尖嘯 (三層 sawtooth)
-        [680, 932, 1410].forEach((freq, idx) => {
+        [700, 960, 1480].forEach((freq, i) => {
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
           osc.type = 'sawtooth';
           osc.frequency.setValueAtTime(freq, now);
-          osc.frequency.exponentialRampToValueAtTime(freq * (idx % 2 === 0 ? 1.45 : 0.62), now + dur);
-          gain.gain.setValueAtTime(0.24, now);
+          osc.frequency.exponentialRampToValueAtTime(freq * (i % 2 === 0 ? 1.5 : 0.6), now + dur);
+          gain.gain.setValueAtTime(0.28, now);
           gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
           osc.connect(gain);
           gain.connect(audioCtx.destination);
@@ -1571,33 +872,29 @@
           osc.stop(now + dur);
         });
 
-        // 2. 重低音衝擊波
         const sub = audioCtx.createOscillator();
         const subGain = audioCtx.createGain();
         sub.type = 'square';
-        sub.frequency.setValueAtTime(95, now);
-        sub.frequency.exponentialRampToValueAtTime(28, now + 0.65);
-        subGain.gain.setValueAtTime(0.32, now);
+        sub.frequency.setValueAtTime(100, now);
+        sub.frequency.exponentialRampToValueAtTime(26, now + 0.65);
+        subGain.gain.setValueAtTime(0.35, now);
         subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
         sub.connect(subGain);
         subGain.connect(audioCtx.destination);
         sub.start(now);
         sub.stop(now + 0.72);
 
-        // 3. 爆裂白噪音嘶喊
-        const bufferSize = Math.floor(audioCtx.sampleRate * dur);
-        const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-        const data = noiseBuffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) {
-          data[i] = (Math.random() * 2 - 1);
-        }
+        const bufLen = Math.floor(audioCtx.sampleRate * dur);
+        const buf = audioCtx.createBuffer(1, bufLen, audioCtx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < bufLen; i++) data[i] = Math.random() * 2 - 1;
         const noise = audioCtx.createBufferSource();
-        noise.buffer = noiseBuffer;
+        noise.buffer = buf;
         const bp = audioCtx.createBiquadFilter();
         bp.type = 'bandpass';
-        bp.frequency.value = 1800;
+        bp.frequency.value = 1900;
         const nGain = audioCtx.createGain();
-        nGain.gain.setValueAtTime(0.35, now);
+        nGain.gain.setValueAtTime(0.38, now);
         nGain.gain.exponentialRampToValueAtTime(0.001, now + dur);
         noise.connect(bp);
         bp.connect(nGain);
@@ -1606,382 +903,53 @@
       } catch (e) {}
     }
 
-    function triggerJumpscare(force = false) {
-      const now = Date.now();
-      if (jumpscareActive) return;
-      if (!force && now - lastJumpscareTime < 15000) return;
-      lastJumpscareTime = now;
-      jumpscareActive = true;
+    const jsLayer = document.getElementById('jumpscare-layer');
+    const jsImg = document.getElementById('jumpscare-img');
+    const jsFrames = [
+      './images/nostril_god.jpg',
+      './images/room_ritual.jpg',
+      './images/halftone_cryptid.jpg',
+      './images/nostril_god.jpg'
+    ];
+    let jsFiring = false;
+    let lastJs = 0;
 
-      playJumpscareAudio();
+    function fireJumpscare() {
+      const now = Date.now();
+      if (jsFiring || now - lastJs < 14000) return;
+      jsFiring = true;
+      lastJs = now;
+
+      playScream();
       jsLayer.classList.add('is-firing');
 
-      let frameTick = 0;
-      const strobeIv = setInterval(() => {
-        jsImg.src = jsFrames[frameTick % jsFrames.length];
-        jsLayer.classList.toggle('is-inverted', frameTick % 2 === 1);
-        frameTick++;
-      }, 75);
+      let t = 0;
+      const iv = setInterval(() => {
+        jsImg.src = jsFrames[t % jsFrames.length];
+        jsLayer.classList.toggle('is-inverted', t % 2 === 1);
+        t++;
+      }, 70);
 
       setTimeout(() => {
-        clearInterval(strobeIv);
+        clearInterval(iv);
         jsLayer.classList.remove('is-firing', 'is-inverted');
-        jumpscareActive = false;
+        jsFiring = false;
+        // 靜靜排下一次隨機突襲 (22 ~ 42 秒後)
+        scheduleRandomJumpscare(22000, 42000);
       }, 1050);
     }
 
-    document.addEventListener('pointerdown', () => {
-      initHorrorAudio();
-    }, { once: true });
-
-    audioBtn.addEventListener('click', () => {
-      audioMuted = !audioMuted;
-      audioBtn.textContent = audioMuted ? 'AUDIO: OFF' : 'AUDIO: ON';
-      if (droneGain && audioCtx) {
-        droneGain.gain.setTargetAtTime(audioMuted ? 0.0001 : 0.04, audioCtx.currentTime, 0.2);
-      }
-    });
-
-    /* ============================================================
-       3. 滾動深入漸變系統（表面正常 -> 陰沉 -> 詭異 -> 深淵）
-       ============================================================ */
-    const startTime = Date.now();
-    const grainEl = document.getElementById('grain-overlay');
-    const flashEl = document.getElementById('subliminal-flash');
-    const nodeStatus = document.getElementById('node-status');
-    const liveStatus = document.getElementById('live-status');
-    const aboutSub = document.getElementById('about-sub');
-    let maxDepthReached = 0;
-    let lastFlashTime = 0;
-
-    const subliminalPool = [
-      './images/halftone_cryptid.jpg',
-      './images/room_ritual.jpg',
-      './images/nostril_god.jpg'
-    ];
-
-    function triggerSubliminalFlash() {
-      const now = Date.now();
-      if (now - lastFlashTime < 9000) return;
-      lastFlashTime = now;
-      flashEl.style.backgroundImage = `url('${subliminalPool[Math.floor(Math.random() * subliminalPool.length)]}')`;
-      flashEl.style.opacity = '0.22';
-      playSubtleGlitchSound();
-      setTimeout(() => { flashEl.style.opacity = '0'; }, 110);
+    let randomTimer = null;
+    function scheduleRandomJumpscare(minMs, maxMs) {
+      clearTimeout(randomTimer);
+      const delay = minMs + Math.random() * (maxMs - minMs);
+      randomTimer = setTimeout(() => {
+        fireJumpscare();
+      }, delay);
     }
 
-    function updateDepth() {
-      const scrollTop = window.scrollY || document.documentElement.scrollTop;
-      const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const ratio = Math.min(1, Math.max(0, scrollTop / docHeight));
-      if (ratio > maxDepthReached) maxDepthReached = ratio;
-
-      document.body.classList.remove('stage-uneasy', 'stage-dread', 'stage-abyss');
-
-      if (ratio > 0.72) {
-        document.body.classList.add('stage-abyss');
-        grainEl.style.opacity = '0.55';
-        nodeStatus.textContent = 'OBSERVING_YOU';
-        liveStatus.textContent = '正在看你';
-        audioBtn.classList.add('is-visible');
-        setDroneLevel(0.055);
-        if (Math.random() > 0.86) triggerSubliminalFlash();
-        scheduleDeepScrollAmbush();
-      } else if (ratio > 0.44) {
-        document.body.classList.add('stage-dread');
-        grainEl.style.opacity = '0.32';
-        nodeStatus.textContent = 'SIGNAL_DRIFT';
-        liveStatus.textContent = '在線（很近）';
-        aboutSub.textContent = 'SUBJECT / 0737';
-        audioBtn.classList.add('is-visible');
-        setDroneLevel(0.028);
-        corruptProfileRows();
-      } else if (ratio > 0.20) {
-        document.body.classList.add('stage-uneasy');
-        grainEl.style.opacity = '0.12';
-        setDroneLevel(0.01);
-      } else {
-        grainEl.style.opacity = '0';
-        setDroneLevel(0.0001);
-      }
-    }
-
-    window.addEventListener('scroll', updateDepth, { passive: true });
-
-    let profileCorrupted = false;
-    let deepAmbushScheduled = false;
-    function scheduleDeepScrollAmbush() {
-      if (deepAmbushScheduled) return;
-      deepAmbushScheduled = true;
-      setTimeout(() => {
-        if ((window.scrollY || 0) > 400) {
-          triggerJumpscare();
-        }
-      }, 3200);
-    }
-    function corruptProfileRows() {
-      if (profileCorrupted) return;
-      profileCorrupted = true;
-      document.querySelectorAll('.uncanny-shift').forEach((el, idx) => {
-        setTimeout(() => {
-          el.textContent = el.dataset.creepy;
-          el.classList.add('is-corrupted');
-        }, idx * 700);
-      });
-    }
-
-    /* ============================================================
-       4. 分頁標題詭異變化 + 頁尾異常時鐘
-       ============================================================ */
-    const normalTitle = '潘紅澧 Caspar Poon — 個人紀錄';
-    const creepyTitles = [
-      '不要關掉分頁',
-      '他在你後面',
-      '07:37',
-      '你還醒著嗎？',
-      '潘紅澧正在看你'
-    ];
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        document.title = creepyTitles[Math.floor(Math.random() * creepyTitles.length)];
-      } else {
-        document.title = maxDepthReached > 0.5 ? '歡迎回來。' : normalTitle;
-      }
-    });
-
-    const clockEl = document.getElementById('live-clock');
-    setInterval(() => {
-      const d = new Date();
-      if (maxDepthReached > 0.45 && Math.random() > 0.84) {
-        clockEl.textContent = Math.random() > 0.5 ? '03:33:33' : '07:37:00';
-        clockEl.style.color = '#a61c1c';
-      } else {
-        clockEl.textContent = d.toTimeString().slice(0, 8);
-        clockEl.style.color = '';
-      }
-    }, 1000);
-
-    /* ============================================================
-       5. 相冊卡片：停留 1.4 秒後悄然異變 + 點擊放大檢視異常
-       ============================================================ */
-    const modal = document.getElementById('photo-modal');
-    const modalImg = document.getElementById('modal-img');
-    const modalStage = document.getElementById('modal-img-stage');
-    const modalCode = document.getElementById('modal-code');
-    const modalTitle = document.getElementById('modal-title');
-    const modalNote = document.getElementById('modal-note');
-    const modalSecret = document.getElementById('modal-secret-log');
-    const enhanceBtn = document.getElementById('enhance-btn');
-    let currentCard = null;
-
-    document.querySelectorAll('.photo-card').forEach((card) => {
-      let hoverTimer = null;
-      const cap = card.querySelector('.photo-caption');
-
-      card.addEventListener('mouseenter', () => {
-        hoverTimer = setTimeout(() => {
-          card.classList.add('is-tainted');
-          cap.textContent = card.dataset.creepy;
-        }, 1200);
-      });
-
-      card.addEventListener('mouseleave', () => {
-        clearTimeout(hoverTimer);
-      });
-
-      card.addEventListener('click', () => {
-        initHorrorAudio();
-        currentCard = card;
-        card.classList.add('is-tainted');
-        cap.textContent = card.dataset.creepy;
-
-        modalImg.src = card.dataset.img;
-        modalCode.textContent = card.dataset.code;
-        modalTitle.textContent = card.dataset.title;
-        modalNote.textContent = card.dataset.creepy;
-        modalSecret.textContent = card.dataset.secret;
-        modalStage.classList.remove('is-enhanced');
-        modalSecret.classList.remove('is-visible');
-        enhanceBtn.textContent = '檢視異常影格 (ENHANCE)';
-        modal.classList.add('is-open');
-      });
-    });
-
-    let enhanceCount = 0;
-    enhanceBtn.addEventListener('click', () => {
-      const active = modalStage.classList.toggle('is-enhanced');
-      modalSecret.classList.toggle('is-visible', active);
-      if (active) {
-        enhanceCount++;
-        playSubtleGlitchSound();
-        enhanceBtn.textContent = '還原影像';
-        // 當訪客專心放大睇細節時突然突襲！
-        const code = currentCard ? currentCard.dataset.code : '';
-        if (enhanceCount === 1 || code.includes('07:37') || code.includes('WHITE_SOCK')) {
-          setTimeout(() => {
-            if (modal.classList.contains('is-open')) {
-              triggerJumpscare(true);
-            }
-          }, 850);
-        }
-      } else {
-        enhanceBtn.textContent = '檢視異常影格 (ENHANCE)';
-      }
-    });
-
-    document.getElementById('close-modal-btn').addEventListener('click', () => {
-      modal.classList.remove('is-open');
-    });
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) modal.classList.remove('is-open');
-    });
-
-    /* ============================================================
-       6. 日誌展開 + 即時觀察者資料 + 塗黑文字 + 連點解鎖
-       ============================================================ */
-    document.querySelectorAll('.journal-item:not(.journal-item--locked) .journal-trigger').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        initHorrorAudio();
-        const item = btn.closest('.journal-item');
-        const open = item.classList.toggle('is-open');
-        btn.querySelector('.journal-arrow').textContent = open ? '−' : '+';
-
-        if (item.id === 'journal-meta-entry' && open) {
-          updateVisitorCreepLog();
-          playSubtleGlitchSound();
-        }
-      });
-    });
-
-    document.querySelectorAll('.redacted').forEach((el) => {
-      el.addEventListener('click', () => el.classList.add('is-revealed'));
-    });
-
-    function updateVisitorCreepLog() {
-      const secs = Math.floor((Date.now() - startTime) / 1000);
-      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Unknown';
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      const el = document.getElementById('visitor-creep-text');
-      el.textContent = `此時此刻，有一位使用 ${w}×${h} 螢幕（時區 ${tz}）的訪客，已經在這個網頁停留了 ${secs} 秒。你以為你在看我的個人主頁，其實每一張相片都在反向記錄你的表情。`;
-    }
-
-    // 連點 5 次損毀檔案解鎖 ARCHIVE 0737
-    let lockClicks = 0;
-    const lockedBtn = document.getElementById('locked-archive-btn');
-    const lockedTitle = document.getElementById('locked-title');
-    const lockedCounter = document.getElementById('locked-counter');
-
-    lockedBtn.addEventListener('click', () => {
-      initHorrorAudio();
-      lockClicks++;
-      playSubtleGlitchSound();
-      if (lockClicks === 1) {
-        lockedTitle.textContent = '[已損毀檔案] — 請不要打開它';
-        lockedCounter.textContent = '1 / 5';
-      } else if (lockClicks === 2) {
-        lockedTitle.textContent = '[已損毀檔案] — 我說過不要再按了';
-        lockedCounter.textContent = '2 / 5';
-      } else if (lockClicks === 3) {
-        lockedTitle.textContent = '[已損毀檔案] — 門鎖正在鬆開...';
-        lockedCounter.textContent = '3 / 5';
-      } else if (lockClicks === 4) {
-        lockedTitle.textContent = '[最後警告] — 再按一次就回不去了';
-        lockedCounter.textContent = '4 / 5';
-      } else {
-        openAbyssTerminal();
-      }
-    });
-
-    /* ============================================================
-       7. 聯絡表單：詭異自動回應
-       ============================================================ */
-    const contactForm = document.getElementById('contact-form');
-    const contactReply = document.getElementById('contact-reply');
-    const cMsg = document.getElementById('c-msg');
-
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      initHorrorAudio();
-      playSubtleGlitchSound();
-      const name = (document.getElementById('c-name').value || '你').trim();
-      const text = (cMsg.value || '').trim();
-      const msg = text
-        ? `不用按送出了，${name}。剛才你打「${text.slice(0, 18)}${text.length > 18 ? '...' : ''}」的時候，我就站在你後面看完了。`
-        : `什麼都不打也沒關係，${name}。我知道你在這裡。`;
-
-      contactReply.textContent = '';
-      let i = 0;
-      const iv = setInterval(() => {
-        contactReply.textContent += msg[i] || '';
-        i++;
-        if (i >= msg.length) clearInterval(iv);
-      }, 45);
-    });
-
-    /* ============================================================
-       8. 鍵盤暗號「0737」或頁尾秘密之眼 -> 進入最深層 ARCHIVE 0737
-       ============================================================ */
-    let keyBuffer = '';
-    document.addEventListener('keydown', (e) => {
-      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
-      keyBuffer = (keyBuffer + e.key).slice(-4);
-      if (keyBuffer === '0737') {
-        openAbyssTerminal();
-      }
-    });
-
-    document.getElementById('secret-eye-btn').addEventListener('click', openAbyssTerminal);
-
-    const abyssEl = document.getElementById('abyss-terminal');
-    const cctvImg = document.getElementById('cctv-img');
-    const cctvLog = document.getElementById('cctv-log');
-    const cctvSpec = document.getElementById('cctv-viewer-spec');
-    const cctvFeeds = [
-      { img: './images/room_ritual.jpg', label: 'CAM-01 // 房門 (07:37 異常影格)' },
-      { img: './images/halftone_cryptid.jpg', label: 'CAM-02 // 1987 操場網點殘影' },
-      { img: './images/nostril_god.jpg', label: 'CAM-03 // 仰角近距離凝視' }
-    ];
-    let camIdx = 0;
-
-    function openAbyssTerminal() {
-      initHorrorAudio();
-      setDroneLevel(0.08);
-      playSubtleGlitchSound();
-      abyssEl.classList.add('is-active');
-      abyssEl.setAttribute('aria-hidden', 'false');
-
-      const secs = Math.floor((Date.now() - startTime) / 1000);
-      cctvSpec.textContent = `OBSERVER: ${window.innerWidth}x${window.innerHeight} · ${secs}s`;
-      cctvLog.innerHTML =
-        `[SYSTEM] 已進入地下檔案室 ARCHIVE_0737。\n` +
-        `[LOG 01] 表層網頁只是用來吸引訪客停留的誘餌。\n` +
-        `[LOG 02] 當你閱讀這行字時，你已經在這個網域停留了 ${secs} 秒。\n` +
-        `<span class="red">[ALERT] 偵測到鏡頭內個體（潘紅澧）已離開原本位置。請確認你房門是否上鎖。</span>`;
-    }
-
-    document.getElementById('switch-cam-btn').addEventListener('click', () => {
-      playSubtleGlitchSound();
-      camIdx = (camIdx + 1) % cctvFeeds.length;
-      cctvImg.src = cctvFeeds[camIdx].img;
-      document.querySelector('.cctv-top span').innerHTML = `<span class="rec-dot"></span>REC · ${cctvFeeds[camIdx].label}`;
-      if (camIdx === 2) {
-        setTimeout(() => triggerJumpscare(true), 450);
-      }
-    });
-
-    document.getElementById('exit-abyss-btn').addEventListener('click', () => {
-      abyssEl.classList.remove('is-active');
-      abyssEl.setAttribute('aria-hidden', 'true');
-      setDroneLevel(0.02);
-      // 回到表層後留下永久微妙異常：首頁相片換成近距離凝視，副標變成「歡迎回來。」
-      document.getElementById('hero-portrait-img').src = './images/nostril_god.jpg';
-      document.getElementById('hero-caption').textContent = 'WATCHING_YOU.JPG';
-      document.getElementById('hero-eyebrow').textContent = 'WELCOME BACK · 07:37';
-      document.getElementById('hero-lead').textContent = '你以為回到頂部就沒事了嗎？剛才在檔案室裡看到的東西，已經跟著你回到這裡了。';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+    // 首次進場後 9 ~ 17 秒內完全無預警突然 Jumpscare！
+    scheduleRandomJumpscare(9000, 17000);
   </script>
 </body>
 </html>
