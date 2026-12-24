@@ -522,53 +522,6 @@
       font-size: 0.86rem;
     }
 
-    /* ============================================================
-       毫無預警全螢幕 Jumpscare 層
-       ============================================================ */
-    #jumpscare-layer {
-      position: fixed;
-      inset: 0;
-      z-index: 9999999;
-      background: #000000;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      pointer-events: none;
-    }
-
-    #jumpscare-layer.is-firing {
-      display: flex;
-      animation: jsFlashBg 0.08s steps(2) infinite;
-    }
-
-    #jumpscare-img {
-      width: 114vw;
-      height: 114vh;
-      object-fit: cover;
-      object-position: center 35%;
-      filter: grayscale(100%) contrast(360%) brightness(0.95);
-      animation: jsShake 0.065s infinite;
-    }
-
-    #jumpscare-layer.is-inverted #jumpscare-img {
-      filter: invert(100%) contrast(400%) saturate(450%);
-    }
-
-    @keyframes jsShake {
-      0%   { transform: scale(1.08) translate(-20px, 14px) rotate(-3deg); }
-      25%  { transform: scale(1.30) translate(24px, -18px) rotate(4deg); }
-      50%  { transform: scale(1.20) translate(-26px, -14px) rotate(-2deg); }
-      75%  { transform: scale(1.38) translate(18px, 22px) rotate(3deg); }
-      100% { transform: scale(1.12) translate(0, 0) rotate(0deg); }
-    }
-
-    @keyframes jsFlashBg {
-      0%   { background: #000000; }
-      50%  { background: #6b0000; }
-      100% { background: #140000; }
-    }
-
     @media (max-width: 820px) {
       .hero, .contact-grid, .gallery-grid {
         grid-template-columns: 1fr;
@@ -596,11 +549,6 @@
       <p class="ss-intro__by">by yhsgeo</p>
       <div class="ss-intro__bar"></div>
     </div>
-  </div>
-
-  <!-- 毫無預警 Jumpscare 層 -->
-  <div id="jumpscare-layer" aria-hidden="true">
-    <img id="jumpscare-img" src="./images/nostril_god.jpg" alt="" />
   </div>
 
   <!-- ================= 導覽列 ================= -->
@@ -803,23 +751,13 @@
     const lbImg = document.getElementById('lb-img');
     const lbTitle = document.getElementById('lb-title');
     const lbCaption = document.getElementById('lb-caption');
-    let photoClicks = 0;
 
     document.querySelectorAll('.photo-card').forEach((card) => {
       card.addEventListener('click', () => {
-        unlockAudio();
-        photoClicks++;
         lbImg.src = card.dataset.img;
         lbTitle.textContent = card.dataset.title;
         lbCaption.textContent = card.dataset.caption;
         lb.classList.add('is-open');
-
-        // 睇到第 2 張相嗰陣，專心睇緊相 1 秒後突然嚇佢一跳
-        if (photoClicks === 2) {
-          setTimeout(() => {
-            if (lb.classList.contains('is-open')) fireJumpscare();
-          }, 950);
-        }
       });
     });
 
@@ -828,128 +766,9 @@
 
     document.getElementById('contact-form').addEventListener('submit', (e) => {
       e.preventDefault();
-      unlockAudio();
       document.getElementById('contact-status').textContent = '已收到你的訊息，多謝你的聯絡！';
       e.target.reset();
-      setTimeout(() => fireJumpscare(), 1100);
     });
-
-    /* ============================================================
-       3. 無預警隨機 Jumpscare 系統（完全隱藏，毫無先兆）
-       ============================================================ */
-    let audioCtx = null;
-    function unlockAudio() {
-      if (!audioCtx) {
-        try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
-      }
-      if (audioCtx && audioCtx.state === 'suspended') {
-        audioCtx.resume().catch(() => {});
-      }
-    }
-
-    ['pointerdown', 'keydown', 'touchstart'].forEach((evt) => {
-      document.addEventListener(evt, unlockAudio, { passive: true });
-    });
-
-    function playScream() {
-      unlockAudio();
-      if (!audioCtx) return;
-      try {
-        const now = audioCtx.currentTime;
-        const dur = 1.05;
-
-        [700, 960, 1480].forEach((freq, i) => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(freq, now);
-          osc.frequency.exponentialRampToValueAtTime(freq * (i % 2 === 0 ? 1.5 : 0.6), now + dur);
-          gain.gain.setValueAtTime(0.28, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now);
-          osc.stop(now + dur);
-        });
-
-        const sub = audioCtx.createOscillator();
-        const subGain = audioCtx.createGain();
-        sub.type = 'square';
-        sub.frequency.setValueAtTime(100, now);
-        sub.frequency.exponentialRampToValueAtTime(26, now + 0.65);
-        subGain.gain.setValueAtTime(0.35, now);
-        subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
-        sub.connect(subGain);
-        subGain.connect(audioCtx.destination);
-        sub.start(now);
-        sub.stop(now + 0.72);
-
-        const bufLen = Math.floor(audioCtx.sampleRate * dur);
-        const buf = audioCtx.createBuffer(1, bufLen, audioCtx.sampleRate);
-        const data = buf.getChannelData(0);
-        for (let i = 0; i < bufLen; i++) data[i] = Math.random() * 2 - 1;
-        const noise = audioCtx.createBufferSource();
-        noise.buffer = buf;
-        const bp = audioCtx.createBiquadFilter();
-        bp.type = 'bandpass';
-        bp.frequency.value = 1900;
-        const nGain = audioCtx.createGain();
-        nGain.gain.setValueAtTime(0.38, now);
-        nGain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-        noise.connect(bp);
-        bp.connect(nGain);
-        nGain.connect(audioCtx.destination);
-        noise.start(now);
-      } catch (e) {}
-    }
-
-    const jsLayer = document.getElementById('jumpscare-layer');
-    const jsImg = document.getElementById('jumpscare-img');
-    const jsFrames = [
-      './images/nostril_god.jpg',
-      './images/room_ritual.jpg',
-      './images/halftone_cryptid.jpg',
-      './images/nostril_god.jpg'
-    ];
-    let jsFiring = false;
-    let lastJs = 0;
-
-    function fireJumpscare() {
-      const now = Date.now();
-      if (jsFiring || now - lastJs < 14000) return;
-      jsFiring = true;
-      lastJs = now;
-
-      playScream();
-      jsLayer.classList.add('is-firing');
-
-      let t = 0;
-      const iv = setInterval(() => {
-        jsImg.src = jsFrames[t % jsFrames.length];
-        jsLayer.classList.toggle('is-inverted', t % 2 === 1);
-        t++;
-      }, 70);
-
-      setTimeout(() => {
-        clearInterval(iv);
-        jsLayer.classList.remove('is-firing', 'is-inverted');
-        jsFiring = false;
-        // 靜靜排下一次隨機突襲 (22 ~ 42 秒後)
-        scheduleRandomJumpscare(22000, 42000);
-      }, 1050);
-    }
-
-    let randomTimer = null;
-    function scheduleRandomJumpscare(minMs, maxMs) {
-      clearTimeout(randomTimer);
-      const delay = minMs + Math.random() * (maxMs - minMs);
-      randomTimer = setTimeout(() => {
-        fireJumpscare();
-      }, delay);
-    }
-
-    // 首次進場後 9 ~ 17 秒內完全無預警突然 Jumpscare！
-    scheduleRandomJumpscare(9000, 17000);
   </script>
 </body>
 </html>
