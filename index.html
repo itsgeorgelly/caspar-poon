@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>潘紅澧 Caspar Poon — 個人主頁</title>
-  <meta name="description" content="潘紅澧 Caspar Poon 的個人主頁，分享日常攝影與生活點滴。" />
+  <title>潘紅澧 Caspar Poon — Orbital Personal Archive</title>
+  <meta name="description" content="潘紅澧 Caspar Poon 的個人主頁 — 香港學生、日常攝影與太空探索愛好者。" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=Libre+Franklin:wght@400;500;600&family=Noto+Serif+TC:wght@400;600&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=Libre+Franklin:wght@400..600&family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     /* ============================================================
        Square Studio (yhsgeo.com) 專屬 1.5s 開場動畫
@@ -16,7 +16,7 @@
       --p-inv-bg: #171716;
       --p-inv-ink: #f4f1ea;
       --p-inv-muted: #a19e95;
-      --font-display: "Source Serif 4", "Noto Serif TC", Georgia, serif;
+      --font-display: "Source Serif 4", "Noto Sans TC", Georgia, serif;
       --font-text: "Libre Franklin", "Noto Sans TC", system-ui, sans-serif;
       position: fixed;
       inset: 0;
@@ -135,17 +135,21 @@
     }
 
     /* ============================================================
-       100% 正常、乾淨、溫和嘅極簡個人主頁
+       太空星際極客風 (Space / Orbital Glassmorphism)
        ============================================================ */
     :root {
-      --bg: #ebe8e1;
-      --surface: #e0dcd2;
-      --card: #f5f2eb;
-      --ink: #171716;
-      --muted: #58554e;
-      --border: rgba(23, 23, 22, 0.12);
-      --font-display: "Source Serif 4", "Noto Serif TC", Georgia, serif;
-      --font-text: "Libre Franklin", "Noto Sans TC", system-ui, sans-serif;
+      --bg: #050811;
+      --glass: rgba(15, 23, 42, 0.56);
+      --glass-strong: rgba(15, 23, 42, 0.78);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-glow: rgba(56, 189, 248, 0.42);
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --violet: #818cf8;
+      --emerald: #34d399;
+      --font-sans: "Space Grotesk", "Noto Sans TC", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
     }
 
     * { box-sizing: border-box; }
@@ -153,31 +157,56 @@
 
     body {
       margin: 0;
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--ink);
-      font-family: var(--font-text);
-      line-height: 1.7;
+      font-family: var(--font-sans);
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* 星空 Canvas + 深空星雲光暈 */
+    #starfield {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .nebula-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(56, 189, 248, 0.14), transparent 42%),
+        radial-gradient(circle at 82% 28%, rgba(129, 140, 248, 0.15), transparent 45%),
+        radial-gradient(circle at 50% 88%, rgba(14, 165, 233, 0.10), transparent 45%);
+    }
+
+    .page-layer {
+      position: relative;
+      z-index: 2;
     }
 
     .wrap {
-      max-width: 980px;
+      max-width: 1060px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* 導覽列 */
+    /* 頂部懸浮玻璃導覽列 */
     header.site-nav {
       position: sticky;
       top: 0;
       z-index: 100;
-      backdrop-filter: blur(12px);
-      background: rgba(235, 232, 225, 0.85);
+      backdrop-filter: blur(18px);
+      background: rgba(5, 8, 17, 0.72);
       border-bottom: 1px solid var(--border);
     }
 
     .nav-inner {
-      height: 64px;
+      height: 66px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -188,23 +217,32 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      color: var(--ink);
       text-decoration: none;
-      font-family: var(--font-display);
-      font-size: 1.08rem;
+      color: var(--ink);
+      font-weight: 600;
       letter-spacing: -0.01em;
+      font-size: 1.02rem;
     }
 
-    .brand-mark {
-      width: 22px;
-      height: 22px;
-      display: block;
+    .brand-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(129, 140, 248, 0.24));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
     }
 
     .nav-links {
       display: flex;
-      gap: 26px;
-      font-size: 0.92rem;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.9rem;
     }
 
     .nav-links a {
@@ -217,64 +255,171 @@
       color: var(--ink);
     }
 
-    /* Hero */
+    .nav-pill {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--emerald);
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+
+    /* Hero 區 */
     .hero {
-      padding: 88px 0 72px;
+      padding: 78px 0 64px;
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
+      grid-template-columns: 1.15fr 0.85fr;
       gap: 48px;
       align-items: center;
     }
 
-    .eyebrow {
-      font-size: 0.78rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin: 0 0 14px;
+    .mission-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
     }
 
     .hero h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2.25rem, 4.8vw, 3.5rem);
-      font-weight: 400;
-      letter-spacing: -0.025em;
-      line-height: 1.12;
-      margin: 0 0 20px;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin: 0 0 18px;
+      font-weight: 700;
+    }
+
+    .gradient-name {
+      background: linear-gradient(120deg, #ffffff 15%, #7dd3fc 60%, #a5b4fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .hero-lead {
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       color: var(--muted);
+      max-width: 48ch;
       margin: 0 0 28px;
-      max-width: 46ch;
     }
 
-    .hero-tags {
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
+      margin-bottom: 32px;
     }
 
-    .tag {
-      font-size: 0.82rem;
+    .btn-glow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: #040914;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      box-shadow: 0 8px 26px rgba(56, 189, 248, 0.26);
+      border: 0;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-glow:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(56, 189, 248, 0.38);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-decoration: none;
       color: var(--ink);
-      background: var(--card);
+      background: var(--glass);
       border: 1px solid var(--border);
-      padding: 5px 12px;
-      border-radius: 999px;
+      backdrop-filter: blur(12px);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
     }
 
-    .hero-photo {
+    .btn-ghost:hover {
+      border-color: var(--border-glow);
+      background: rgba(30, 41, 59, 0.72);
+    }
+
+    .telemetry-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .telemetry-chip {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .telemetry-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .telemetry-val {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* 太空司令官主視覺相框 */
+    .orbital-portrait {
+      position: relative;
+      border-radius: 18px;
+      padding: 10px;
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.22), rgba(129, 140, 248, 0.14), rgba(15, 23, 42, 0.6));
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      box-shadow: 0 24px 70px rgba(2, 6, 23, 0.75), 0 0 50px rgba(56, 189, 248, 0.12);
+    }
+
+    .orbital-portrait-inner {
+      position: relative;
       border-radius: 12px;
       overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--surface);
       aspect-ratio: 4 / 5;
-      box-shadow: 0 16px 40px rgba(23, 23, 22, 0.08);
+      background: #0b1120;
     }
 
-    .hero-photo img {
+    .orbital-portrait-inner img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -282,121 +427,213 @@
       display: block;
     }
 
-    /* 區塊 */
+    .hud-overlay {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      background: rgba(5, 8, 17, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+
+    /* 通用區塊 */
     section.block {
-      padding: 68px 0;
+      padding: 64px 0;
       border-top: 1px solid var(--border);
     }
 
     .section-head {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: flex-end;
       gap: 16px;
-      margin-bottom: 32px;
+      margin-bottom: 28px;
       flex-wrap: wrap;
     }
 
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+
     .section-head h2 {
-      font-family: var(--font-display);
-      font-size: clamp(1.55rem, 3vw, 2.1rem);
-      font-weight: 400;
-      letter-spacing: -0.02em;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      letter-spacing: -0.025em;
       margin: 0;
     }
 
-    .section-sub {
-      font-size: 0.86rem;
+    .section-note {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
       color: var(--muted);
     }
 
-    /* 關於我 */
-    .profile-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.96rem;
+    /* 關於我：太空任務檔案 Bento 玻璃卡 */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 20px;
     }
 
-    .profile-table tr {
-      border-bottom: 1px solid var(--border);
+    .glass-card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      border-radius: 16px;
+      padding: 24px;
+      transition: border-color 0.25s ease, transform 0.25s ease;
     }
 
-    .profile-table th {
-      text-align: left;
-      width: 180px;
-      padding: 15px 12px 15px 0;
-      font-weight: 500;
+    .glass-card:hover {
+      border-color: var(--border-glow);
+    }
+
+    .card-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      margin: 0 0 12px;
+      text-transform: uppercase;
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .space-tag {
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .spec-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .spec-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      font-size: 0.9rem;
+    }
+
+    .spec-list li:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .spec-key {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
       color: var(--muted);
-      vertical-align: top;
     }
 
-    .profile-table td {
-      padding: 15px 0;
-      color: var(--ink);
-    }
-
-    /* 相冊 */
+    /* 生活相冊：星際影像日誌 */
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 22px;
+      gap: 20px;
     }
 
-    .photo-card {
-      background: var(--card);
+    .log-card {
+      background: var(--glass);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      backdrop-filter: blur(14px);
+      border-radius: 14px;
       overflow: hidden;
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
     }
 
-    .photo-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 28px rgba(23, 23, 22, 0.08);
+    .log-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-glow);
+      box-shadow: 0 18px 40px rgba(2, 6, 23, 0.65), 0 0 24px rgba(56, 189, 248, 0.12);
     }
 
-    .photo-media {
+    .log-media {
+      position: relative;
       aspect-ratio: 4 / 3;
       overflow: hidden;
-      background: var(--surface);
+      background: #0b1120;
     }
 
-    .photo-media img {
+    .log-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.45s ease;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .photo-card:hover .photo-media img {
-      transform: scale(1.04);
+    .log-card:hover .log-media img {
+      transform: scale(1.06);
     }
 
-    .photo-body {
+    .log-code {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(5, 8, 17, 0.76);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      color: var(--cyan);
+      backdrop-filter: blur(8px);
+    }
+
+    .log-body {
       padding: 15px 16px 18px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
     }
 
-    .photo-date {
-      font-size: 0.76rem;
+    .log-date {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
       color: var(--muted);
     }
 
-    .photo-title {
-      font-family: var(--font-display);
-      font-size: 1.06rem;
-      font-weight: 400;
+    .log-title {
+      font-size: 1.04rem;
+      font-weight: 600;
       margin: 0;
+      color: var(--ink);
     }
 
-    .photo-caption {
-      font-size: 0.87rem;
+    .log-caption {
+      font-size: 0.86rem;
       color: var(--muted);
       margin: 0;
       line-height: 1.55;
@@ -405,9 +642,8 @@
     /* 聯絡表單 */
     .contact-grid {
       display: grid;
-      grid-template-columns: 1fr 1.1fr;
-      gap: 36px;
-      align-items: start;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 24px;
     }
 
     .contact-form {
@@ -420,45 +656,32 @@
     .contact-form textarea {
       width: 100%;
       padding: 12px 14px;
-      border-radius: 8px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      background: var(--card);
+      background: rgba(5, 8, 17, 0.65);
       color: var(--ink);
-      font-family: var(--font-text);
-      font-size: 0.94rem;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
       outline: none;
+      transition: border-color 0.2s ease;
     }
 
     .contact-form input:focus,
     .contact-form textarea:focus {
-      border-color: var(--ink);
+      border-color: var(--cyan);
     }
-
-    .btn-primary {
-      align-self: flex-start;
-      padding: 10px 22px;
-      border-radius: 8px;
-      border: 1px solid var(--ink);
-      background: var(--ink);
-      color: #f4f1ea;
-      font-family: var(--font-text);
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: opacity 0.2s ease;
-    }
-
-    .btn-primary:hover { opacity: 0.85; }
 
     #contact-status {
-      font-size: 0.88rem;
-      color: var(--muted);
-      min-height: 22px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--emerald);
+      min-height: 20px;
     }
 
     /* 頁尾 */
     footer.site-footer {
       border-top: 1px solid var(--border);
-      padding: 36px 0 52px;
+      padding: 32px 0 48px;
       font-size: 0.84rem;
       color: var(--muted);
     }
@@ -471,13 +694,13 @@
       gap: 12px;
     }
 
-    /* 正常相片放大燈箱 */
+    /* 玻璃質感燈箱 */
     .lightbox {
       position: fixed;
       inset: 0;
       z-index: 5000;
-      background: rgba(23, 23, 22, 0.82);
-      backdrop-filter: blur(6px);
+      background: rgba(2, 6, 23, 0.86);
+      backdrop-filter: blur(10px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -487,13 +710,13 @@
     .lightbox.is-open { display: flex; }
 
     .lightbox-card {
-      background: var(--card);
-      color: var(--ink);
-      border-radius: 12px;
+      background: var(--glass-strong);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 16px;
       overflow: hidden;
-      max-width: 720px;
+      max-width: 760px;
       width: 100%;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.7);
     }
 
     .lightbox-card img {
@@ -501,7 +724,7 @@
       max-height: 68vh;
       object-fit: cover;
       display: block;
-      background: #111;
+      background: #020617;
     }
 
     .lightbox-foot {
@@ -514,19 +737,29 @@
 
     .lightbox-close {
       border: 1px solid var(--border);
-      background: transparent;
+      background: rgba(15, 23, 42, 0.7);
       color: var(--ink);
-      padding: 6px 14px;
-      border-radius: 6px;
+      padding: 7px 14px;
+      border-radius: 8px;
       cursor: pointer;
-      font-size: 0.86rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
     }
 
-    @media (max-width: 820px) {
-      .hero, .contact-grid, .gallery-grid {
+    .lightbox-close:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    @media (max-width: 860px) {
+      .hero, .bento-grid, .contact-grid, .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      .telemetry-row {
         grid-template-columns: 1fr;
       }
       .hero { padding: 48px 0 40px; }
+      .nav-pill { display: none; }
     }
   </style>
 </head>
@@ -551,187 +784,244 @@
     </div>
   </div>
 
-  <!-- ================= 導覽列 ================= -->
-  <header class="site-nav">
-    <div class="wrap nav-inner">
-      <a class="brand" href="#top">
-        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect x="3" y="3" width="26" height="26" rx="5" fill="currentColor"/>
-          <rect x="9.5" y="9.5" width="13" height="13" rx="2" stroke="#ebe8e1" stroke-width="1.8" transform="rotate(45 16 16)"/>
-          <rect x="13.5" y="13.5" width="5" height="5" rx="1" fill="#ebe8e1"/>
-        </svg>
-        <span>潘紅澧 Caspar Poon</span>
-      </a>
-      <nav class="nav-links" aria-label="主導覽">
-        <a href="#about">關於我</a>
-        <a href="#gallery">生活相冊</a>
-        <a href="#contact">聯絡</a>
-      </nav>
-    </div>
-  </header>
+  <!-- 深空動態星空與星雲背景 -->
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="nebula-bg" aria-hidden="true"></div>
 
-  <main id="top" class="wrap">
-    <!-- ================= HERO ================= -->
-    <section class="hero">
-      <div>
-        <p class="eyebrow">PERSONAL PORTFOLIO · HONG KONG</p>
-        <h1>潘紅澧<br>Caspar Poon</h1>
-        <p class="hero-lead">
-          你好，我是潘紅澧（Caspar Poon）。這裡是我用來記錄日常生活、校園點滴與隨手攝影的小空間，歡迎隨意逛逛。
-        </p>
-        <div class="hero-tags">
-          <span class="tag">香港學生</span>
-          <span class="tag">日常攝影</span>
-          <span class="tag">航天興趣</span>
-          <span class="tag">生活紀錄</span>
-        </div>
+  <div class="page-layer">
+    <!-- ================= 導覽列 ================= -->
+    <header class="site-nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="#top">
+          <span class="brand-icon">CP</span>
+          <span>潘紅澧 Caspar Poon</span>
+        </a>
+        <nav class="nav-links" aria-label="主導覽">
+          <a href="#about">檔案</a>
+          <a href="#gallery">影像日誌</a>
+          <a href="#contact">聯絡</a>
+          <span class="nav-pill">ORBITAL ONLINE</span>
+        </nav>
       </div>
+    </header>
 
-      <div class="hero-photo">
-        <img src="./images/space_salute.jpg" alt="潘紅澧 Caspar Poon" />
-      </div>
-    </section>
-
-    <!-- ================= 關於我 ================= -->
-    <section class="block" id="about">
-      <div class="section-head">
-        <h2>關於我</h2>
-        <span class="section-sub">基本資料</span>
-      </div>
-
-      <table class="profile-table">
-        <tr>
-          <th>姓名</th>
-          <td>潘紅澧（Caspar Poon）</td>
-        </tr>
-        <tr>
-          <th>地點</th>
-          <td>香港</td>
-        </tr>
-        <tr>
-          <th>興趣</th>
-          <td>太空探索、隨手拍照、聽音樂、和朋友發掘美食</td>
-        </tr>
-        <tr>
-          <th>自我介紹</th>
-          <td>平時喜歡用手機記錄身邊有趣和輕鬆的瞬間，無論是飯堂午飯、放學黃昏，還是參觀展覽，都希望把開心的回憶留下來。</td>
-        </tr>
-      </table>
-    </section>
-
-    <!-- ================= 生活相冊 ================= -->
-    <section class="block" id="gallery">
-      <div class="section-head">
-        <h2>生活相冊</h2>
-        <span class="section-sub">點擊相片可放大瀏覽</span>
-      </div>
-
-      <div class="gallery-grid">
-        <article class="photo-card" data-img="./images/canteen_hair.jpg" data-title="飯堂午後" data-caption="午飯時間和同學在飯堂聊天，頭髮被風吹得有點亂。">
-          <div class="photo-media"><img src="./images/canteen_hair.jpg" alt="飯堂午後" /></div>
-          <div class="photo-body">
-            <span class="photo-date">2025.11.14</span>
-            <h3 class="photo-title">飯堂午後</h3>
-            <p class="photo-caption">午飯時間和同學在飯堂聊天，頭髮被風吹得有點亂。</p>
-          </div>
-        </article>
-
-        <article class="photo-card" data-img="./images/nostril_god.jpg" data-title="黃昏的天台" data-caption="放學後在天台吹風，隨手拍了一張低角度自拍。">
-          <div class="photo-media"><img src="./images/nostril_god.jpg" alt="黃昏的天台" /></div>
-          <div class="photo-body">
-            <span class="photo-date">2025.12.02</span>
-            <h3 class="photo-title">黃昏的天台</h3>
-            <p class="photo-caption">放學後在天台吹風，隨手拍了一張低角度自拍。</p>
-          </div>
-        </article>
-
-        <article class="photo-card" data-img="./images/room_ritual.jpg" data-title="早晨出門前" data-caption="早上準備出門前拍的動態截圖，動作太快有點模糊。">
-          <div class="photo-media"><img src="./images/room_ritual.jpg" alt="早晨出門前" /></div>
-          <div class="photo-body">
-            <span class="photo-date">2026.01.08</span>
-            <h3 class="photo-title">早晨出門前</h3>
-            <p class="photo-caption">早上準備出門前拍的動態截圖，動作太快有點模糊。</p>
-          </div>
-        </article>
-
-        <article class="photo-card" data-img="./images/pixel_swag.jpg" data-title="電梯自拍" data-caption="戴上新買的粉紅像素墨鏡，搭電梯時順手留念。">
-          <div class="photo-media"><img src="./images/pixel_swag.jpg" alt="電梯自拍" /></div>
-          <div class="photo-body">
-            <span class="photo-date">2026.01.19</span>
-            <h3 class="photo-title">電梯自拍</h3>
-            <p class="photo-caption">戴上新買的粉紅像素墨鏡，搭電梯時順手留念。</p>
-          </div>
-        </article>
-
-        <article class="photo-card" data-img="./images/halftone_cryptid.jpg" data-title="復古濾鏡隨拍" data-caption="朋友在遠處用復古網點效果幫我拍的照片。">
-          <div class="photo-media"><img src="./images/halftone_cryptid.jpg" alt="復古濾鏡隨拍" /></div>
-          <div class="photo-body">
-            <span class="photo-date">2026.02.11</span>
-            <h3 class="photo-title">復古濾鏡隨拍</h3>
-            <p class="photo-caption">朋友在遠處用復古網點效果幫我拍的照片。</p>
-          </div>
-        </article>
-
-        <article class="photo-card" data-img="./images/space_sock_hole.jpg" data-title="航天展體驗" data-caption="參觀太空展覽時穿了太空衣拍照，是個很難忘的體驗。">
-          <div class="photo-media"><img src="./images/space_sock_hole.jpg" alt="航天展體驗" /></div>
-          <div class="photo-body">
-            <span class="photo-date">2026.03.08</span>
-            <h3 class="photo-title">航天展體驗</h3>
-            <p class="photo-caption">參觀太空展覽時穿了太空衣拍照，是個很難忘的體驗。</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ================= 聯絡 ================= -->
-    <section class="block" id="contact">
-      <div class="section-head">
-        <h2>聯絡我</h2>
-        <span class="section-sub">歡迎留言交流</span>
-      </div>
-
-      <div class="contact-grid">
+    <main id="top" class="wrap">
+      <!-- ================= HERO ================= -->
+      <section class="hero">
         <div>
-          <p style="margin-top:0; color:var(--muted);">
-            如果你想認識我、交流攝影或任何想法，歡迎在右邊留下訊息，我看到後會盡快回覆。
+          <div class="mission-badge">✦ MISSION LOG // HONG KONG SECTOR</div>
+          <h1><span class="gradient-name">潘紅澧</span><br>Caspar Poon</h1>
+          <p class="hero-lead">
+            你好，我是潘紅澧（Caspar Poon）。喜歡宇宙、科技與日常隨手拍，這個個人空間用來收藏我的生活瞬間、校園紀錄與航天體驗。
           </p>
+          <div class="hero-actions">
+            <a class="btn-glow" href="#gallery">探索影像日誌 →</a>
+            <a class="btn-ghost" href="#contact">發送訊息</a>
+          </div>
+          <div class="telemetry-row">
+            <div class="telemetry-chip">
+              <div class="telemetry-label">BASE</div>
+              <div class="telemetry-val">Hong Kong</div>
+            </div>
+            <div class="telemetry-chip">
+              <div class="telemetry-label">ARCHIVE</div>
+              <div class="telemetry-val">7 Visual Logs</div>
+            </div>
+            <div class="telemetry-chip">
+              <div class="telemetry-label">HOSTED BY</div>
+              <div class="telemetry-val">Square Studio</div>
+            </div>
+          </div>
         </div>
 
-        <form class="contact-form" id="contact-form">
-          <input id="c-name" type="text" placeholder="你的名字" required />
-          <textarea id="c-msg" rows="4" placeholder="想說的話..." required></textarea>
-          <button class="btn-primary" type="submit">送出訊息</button>
-          <div id="contact-status"></div>
-        </form>
+        <div class="orbital-portrait">
+          <div class="orbital-portrait-inner">
+            <img src="./images/space_salute.jpg" alt="潘紅澧 Caspar Poon 太空人造型" />
+            <div class="hud-overlay">
+              <span style="color:var(--cyan);">CMD // CASPAR POON</span>
+              <span style="color:var(--muted);">22.3°N 114.1°E</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 關於我 (Bento 玻璃卡) ================= -->
+      <section class="block" id="about">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">01 / CREW PROFILE</div>
+            <h2>關於我</h2>
+          </div>
+          <span class="section-note">MISSION BRIEFING</span>
+        </div>
+
+        <div class="bento-grid">
+          <div class="glass-card">
+            <p class="card-kicker">BIOGRAPHY</p>
+            <p style="margin:0; color:#cbd5e1; font-size:0.98rem;">
+              平時喜歡用鏡頭記錄身邊好玩又真實的日常——無論是和朋友在飯堂吃飯、放學黃昏的天台，還是換上太空衣參觀航天展，都想把它們存進這個屬於自己的小小宇宙檔案庫。
+            </p>
+            <div class="tag-cloud">
+              <span class="space-tag">🚀 太空與航天</span>
+              <span class="space-tag">📸 日常隨拍</span>
+              <span class="space-tag">🎧 聽音樂</span>
+              <span class="space-tag">🍜 發掘美食</span>
+              <span class="space-tag">🌌 科技探索</span>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <p class="card-kicker">TELEMETRY</p>
+            <ul class="spec-list">
+              <li><span class="spec-key">NAME</span><span>潘紅澧 Caspar Poon</span></li>
+              <li><span class="spec-key">LOCATION</span><span>香港 Hong Kong</span></li>
+              <li><span class="spec-key">DOMAIN</span><span>casparpoon.squarestudio.click</span></li>
+              <li><span class="spec-key">LOCAL TIME</span><span id="hk-clock" style="font-family:var(--font-mono); color:var(--cyan);">--:--:--</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 影像日誌相冊 ================= -->
+      <section class="block" id="gallery">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">02 / VISUAL LOGS</div>
+            <h2>生活影像日誌</h2>
+          </div>
+          <span class="section-note">CLICK ANY FRAME TO INSPECT</span>
+        </div>
+
+        <div class="gallery-grid">
+          <article class="log-card" data-img="./images/space_sock_hole.jpg" data-code="LOG-01" data-title="航天展太空衣體驗" data-caption="參觀航天展時換上全套白色太空衣拍照留念。">
+            <div class="log-media">
+              <img src="./images/space_sock_hole.jpg" alt="航天展太空衣體驗" />
+              <span class="log-code">LOG-01</span>
+            </div>
+            <div class="log-body">
+              <span class="log-date">2026.03.08</span>
+              <h3 class="log-title">航天展太空衣體驗</h3>
+              <p class="log-caption">參觀航天展時換上全套白色太空衣拍照留念。</p>
+            </div>
+          </article>
+
+          <article class="log-card" data-img="./images/pixel_swag.jpg" data-code="LOG-02" data-title="像素墨鏡自拍" data-caption="戴上粉紅 8-bit 像素墨鏡，搭電梯時順手拍一張。">
+            <div class="log-media">
+              <img src="./images/pixel_swag.jpg" alt="像素墨鏡自拍" />
+              <span class="log-code">LOG-02</span>
+            </div>
+            <div class="log-body">
+              <span class="log-date">2026.01.19</span>
+              <h3 class="log-title">像素墨鏡自拍</h3>
+              <p class="log-caption">戴上粉紅 8-bit 像素墨鏡，搭電梯時順手拍一張。</p>
+            </div>
+          </article>
+
+          <article class="log-card" data-img="./images/canteen_hair.jpg" data-code="LOG-03" data-title="飯堂午後" data-caption="午飯時間和朋友在飯堂聊天，氣氛很輕鬆。">
+            <div class="log-media">
+              <img src="./images/canteen_hair.jpg" alt="飯堂午後" />
+              <span class="log-code">LOG-03</span>
+            </div>
+            <div class="log-body">
+              <span class="log-date">2025.11.14</span>
+              <h3 class="log-title">飯堂午後</h3>
+              <p class="log-caption">午飯時間和朋友在飯堂聊天，氣氛很輕鬆。</p>
+            </div>
+          </article>
+
+          <article class="log-card" data-img="./images/nostril_god.jpg" data-code="LOG-04" data-title="黃昏天台" data-caption="放學後在天台吹風，隨手拍了一張低角度自拍。">
+            <div class="log-media">
+              <img src="./images/nostril_god.jpg" alt="黃昏天台" />
+              <span class="log-code">LOG-04</span>
+            </div>
+            <div class="log-body">
+              <span class="log-date">2025.12.02</span>
+              <h3 class="log-title">黃昏天台</h3>
+              <p class="log-caption">放學後在天台吹風，隨手拍了一張低角度自拍。</p>
+            </div>
+          </article>
+
+          <article class="log-card" data-img="./images/room_ritual.jpg" data-code="LOG-05" data-title="早晨動態截圖" data-caption="早上準備出門前拍的短片畫面，節奏很快。">
+            <div class="log-media">
+              <img src="./images/room_ritual.jpg" alt="早晨動態截圖" />
+              <span class="log-code">LOG-05</span>
+            </div>
+            <div class="log-body">
+              <span class="log-date">2026.01.08</span>
+              <h3 class="log-title">早晨動態截圖</h3>
+              <p class="log-caption">早上準備出門前拍的短片畫面，節奏很快。</p>
+            </div>
+          </article>
+
+          <article class="log-card" data-img="./images/halftone_cryptid.jpg" data-code="LOG-06" data-title="復古網點隨拍" data-caption="朋友在遠處用復古網點濾鏡幫我拍下的瞬間。">
+            <div class="log-media">
+              <img src="./images/halftone_cryptid.jpg" alt="復古網點隨拍" />
+              <span class="log-code">LOG-06</span>
+            </div>
+            <div class="log-body">
+              <span class="log-date">2026.02.11</span>
+              <h3 class="log-title">復古網點隨拍</h3>
+              <p class="log-caption">朋友在遠處用復古網點濾鏡幫我拍下的瞬間。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= 聯絡我 ================= -->
+      <section class="block" id="contact">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">03 / TRANSMISSION</div>
+            <h2>聯絡我</h2>
+          </div>
+          <span class="section-note">OPEN CHANNEL</span>
+        </div>
+
+        <div class="contact-grid">
+          <div class="glass-card">
+            <p class="card-kicker">SEND A SIGNAL</p>
+            <p style="margin:0; color:#cbd5e1;">
+              如果你想打個招呼、交流攝影或分享有趣的想法，歡迎在旁邊留下訊息，我看到後會盡快回覆。
+            </p>
+          </div>
+
+          <div class="glass-card">
+            <form class="contact-form" id="contact-form">
+              <input id="c-name" type="text" placeholder="你的名字" required />
+              <textarea id="c-msg" rows="4" placeholder="想說的話..." required></textarea>
+              <button class="btn-glow" type="submit" style="align-self:flex-start;">發送訊號 →</button>
+              <div id="contact-status"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div>© 2026 潘紅澧 Caspar Poon</div>
+        <div style="font-family:var(--font-mono); font-size:0.78rem;">POWERED BY SQUARE STUDIO</div>
       </div>
-    </section>
-  </main>
+    </footer>
+  </div>
 
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <div>© 2026 潘紅澧 Caspar Poon</div>
-      <div>Powered by Square Studio</div>
-    </div>
-  </footer>
-
-  <!-- 正常相片放大燈箱 -->
+  <!-- 玻璃燈箱 -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
     <div class="lightbox-card">
       <img id="lb-img" src="" alt="" />
       <div class="lightbox-foot">
         <div>
-          <strong id="lb-title"></strong>
+          <div id="lb-code" style="font-family:var(--font-mono); font-size:0.72rem; color:var(--cyan);"></div>
+          <strong id="lb-title" style="font-size:1.05rem;"></strong>
           <div id="lb-caption" style="font-size:0.86rem; color:var(--muted);"></div>
         </div>
-        <button class="lightbox-close" id="lb-close" type="button">關閉</button>
+        <button class="lightbox-close" id="lb-close" type="button">CLOSE</button>
       </div>
     </div>
   </div>
 
   <script>
-    /* ============================================================
-       1. Square Studio (yhsgeo.com) 專屬開場動畫
-       ============================================================ */
+    /* 1. Square Studio (yhsgeo.com) 專屬開場動畫 */
     (function () {
       var intro = document.getElementById('ss-intro');
       if (intro) {
@@ -744,17 +1034,65 @@
       }
     })();
 
-    /* ============================================================
-       2. 正常相片燈箱 & 正常聯絡表單
-       ============================================================ */
+    /* 2. 柔和深空星空 Canvas */
+    (function () {
+      const canvas = document.getElementById('starfield');
+      const ctx = canvas.getContext('2d');
+      let w, h, stars = [];
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        stars = Array.from({ length: Math.min(130, Math.floor((w * h) / 11000)) }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.4 + 0.3,
+          a: Math.random() * 0.7 + 0.2,
+          v: Math.random() * 0.16 + 0.04,
+          tw: Math.random() * Math.PI * 2
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (const s of stars) {
+          s.y -= s.v;
+          s.tw += 0.015;
+          if (s.y < -2) { s.y = h + 2; s.x = Math.random() * w; }
+          const alpha = s.a * (0.65 + 0.35 * Math.sin(s.tw));
+          ctx.fillStyle = `rgba(226, 232, 240, ${alpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      draw();
+    })();
+
+    /* 3. 即時香港時鐘 */
+    const clockEl = document.getElementById('hk-clock');
+    function tickClock() {
+      const now = new Date();
+      clockEl.textContent = now.toTimeString().slice(0, 8);
+    }
+    tickClock();
+    setInterval(tickClock, 1000);
+
+    /* 4. 相片燈箱 */
     const lb = document.getElementById('lightbox');
     const lbImg = document.getElementById('lb-img');
+    const lbCode = document.getElementById('lb-code');
     const lbTitle = document.getElementById('lb-title');
     const lbCaption = document.getElementById('lb-caption');
 
-    document.querySelectorAll('.photo-card').forEach((card) => {
+    document.querySelectorAll('.log-card').forEach((card) => {
       card.addEventListener('click', () => {
         lbImg.src = card.dataset.img;
+        lbCode.textContent = card.dataset.code;
         lbTitle.textContent = card.dataset.title;
         lbCaption.textContent = card.dataset.caption;
         lb.classList.add('is-open');
@@ -764,9 +1102,10 @@
     document.getElementById('lb-close').addEventListener('click', () => lb.classList.remove('is-open'));
     lb.addEventListener('click', (e) => { if (e.target === lb) lb.classList.remove('is-open'); });
 
+    /* 5. 聯絡表單 */
     document.getElementById('contact-form').addEventListener('submit', (e) => {
       e.preventDefault();
-      document.getElementById('contact-status').textContent = '已收到你的訊息，多謝你的聯絡！';
+      document.getElementById('contact-status').textContent = '✓ 訊號已送出，多謝你的聯絡！';
       e.target.reset();
     });
   </script>
