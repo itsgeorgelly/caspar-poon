@@ -969,6 +969,53 @@
       100% { transform: scale(1.28) translate(-1%, -3%); }
     }
 
+    /* ============================================================
+       突襲 Jumpscare 全螢幕層
+       ============================================================ */
+    #jumpscare-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 9999999;
+      background: #000000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    #jumpscare-layer.is-firing {
+      display: flex;
+      animation: jsFlashBg 0.09s steps(2) infinite;
+    }
+
+    #jumpscare-img {
+      width: 112vw;
+      height: 112vh;
+      object-fit: cover;
+      object-position: center 35%;
+      filter: grayscale(100%) contrast(340%) brightness(0.95);
+      animation: jsViolent 0.07s infinite;
+    }
+
+    #jumpscare-layer.is-inverted #jumpscare-img {
+      filter: invert(100%) contrast(380%) saturate(400%);
+    }
+
+    @keyframes jsViolent {
+      0%   { transform: scale(1.08) translate(-18px, 12px) rotate(-3deg); }
+      25%  { transform: scale(1.28) translate(22px, -16px) rotate(4deg); }
+      50%  { transform: scale(1.18) translate(-24px, -12px) rotate(-2deg); }
+      75%  { transform: scale(1.36) translate(16px, 20px) rotate(3deg); }
+      100% { transform: scale(1.12) translate(0, 0) rotate(0deg); }
+    }
+
+    @keyframes jsFlashBg {
+      0%   { background: #000000; }
+      50%  { background: #5a0000; }
+      100% { background: #140000; }
+    }
+
     .cctv-hud {
       position: absolute;
       inset: 12px;
@@ -1031,9 +1078,12 @@
     </div>
   </div>
 
-  <!-- 潛意識單格閃現 & 暗角雜訊 -->
+  <!-- 潛意識單格閃現 & 暗角雜訊 & 突襲 Jumpscare -->
   <div id="grain-overlay" aria-hidden="true"></div>
   <div id="subliminal-flash" aria-hidden="true"></div>
+  <div id="jumpscare-layer" aria-hidden="true">
+    <img id="jumpscare-img" src="./images/nostril_god.jpg" alt="" />
+  </div>
 
   <!-- ================= 頂部極簡導覽列 ================= -->
   <header class="site-nav">
@@ -1485,6 +1535,101 @@
       } catch (e) {}
     }
 
+    /* ============================================================
+       突襲 Jumpscare 引擎（刺耳尖嘯 + 爆裂雜訊 + 全螢幕狂閃）
+       ============================================================ */
+    const jsLayer = document.getElementById('jumpscare-layer');
+    const jsImg = document.getElementById('jumpscare-img');
+    const jsFrames = [
+      './images/nostril_god.jpg',
+      './images/room_ritual.jpg',
+      './images/halftone_cryptid.jpg',
+      './images/nostril_god.jpg'
+    ];
+    let lastJumpscareTime = 0;
+    let jumpscareActive = false;
+
+    function playJumpscareAudio() {
+      initHorrorAudio();
+      if (!audioCtx || audioMuted) return;
+      try {
+        const now = audioCtx.currentTime;
+        const dur = 1.05;
+
+        // 1. 刺耳不協和金屬尖嘯 (三層 sawtooth)
+        [680, 932, 1410].forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(freq, now);
+          osc.frequency.exponentialRampToValueAtTime(freq * (idx % 2 === 0 ? 1.45 : 0.62), now + dur);
+          gain.gain.setValueAtTime(0.24, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + dur);
+        });
+
+        // 2. 重低音衝擊波
+        const sub = audioCtx.createOscillator();
+        const subGain = audioCtx.createGain();
+        sub.type = 'square';
+        sub.frequency.setValueAtTime(95, now);
+        sub.frequency.exponentialRampToValueAtTime(28, now + 0.65);
+        subGain.gain.setValueAtTime(0.32, now);
+        subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
+        sub.connect(subGain);
+        subGain.connect(audioCtx.destination);
+        sub.start(now);
+        sub.stop(now + 0.72);
+
+        // 3. 爆裂白噪音嘶喊
+        const bufferSize = Math.floor(audioCtx.sampleRate * dur);
+        const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1);
+        }
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = noiseBuffer;
+        const bp = audioCtx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.value = 1800;
+        const nGain = audioCtx.createGain();
+        nGain.gain.setValueAtTime(0.35, now);
+        nGain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        noise.connect(bp);
+        bp.connect(nGain);
+        nGain.connect(audioCtx.destination);
+        noise.start(now);
+      } catch (e) {}
+    }
+
+    function triggerJumpscare(force = false) {
+      const now = Date.now();
+      if (jumpscareActive) return;
+      if (!force && now - lastJumpscareTime < 15000) return;
+      lastJumpscareTime = now;
+      jumpscareActive = true;
+
+      playJumpscareAudio();
+      jsLayer.classList.add('is-firing');
+
+      let frameTick = 0;
+      const strobeIv = setInterval(() => {
+        jsImg.src = jsFrames[frameTick % jsFrames.length];
+        jsLayer.classList.toggle('is-inverted', frameTick % 2 === 1);
+        frameTick++;
+      }, 75);
+
+      setTimeout(() => {
+        clearInterval(strobeIv);
+        jsLayer.classList.remove('is-firing', 'is-inverted');
+        jumpscareActive = false;
+      }, 1050);
+    }
+
     document.addEventListener('pointerdown', () => {
       initHorrorAudio();
     }, { once: true });
@@ -1541,6 +1686,7 @@
         audioBtn.classList.add('is-visible');
         setDroneLevel(0.055);
         if (Math.random() > 0.86) triggerSubliminalFlash();
+        scheduleDeepScrollAmbush();
       } else if (ratio > 0.44) {
         document.body.classList.add('stage-dread');
         grainEl.style.opacity = '0.32';
@@ -1563,6 +1709,16 @@
     window.addEventListener('scroll', updateDepth, { passive: true });
 
     let profileCorrupted = false;
+    let deepAmbushScheduled = false;
+    function scheduleDeepScrollAmbush() {
+      if (deepAmbushScheduled) return;
+      deepAmbushScheduled = true;
+      setTimeout(() => {
+        if ((window.scrollY || 0) > 400) {
+          triggerJumpscare();
+        }
+      }, 3200);
+    }
     function corruptProfileRows() {
       if (profileCorrupted) return;
       profileCorrupted = true;
@@ -1652,12 +1808,23 @@
       });
     });
 
+    let enhanceCount = 0;
     enhanceBtn.addEventListener('click', () => {
       const active = modalStage.classList.toggle('is-enhanced');
       modalSecret.classList.toggle('is-visible', active);
       if (active) {
+        enhanceCount++;
         playSubtleGlitchSound();
         enhanceBtn.textContent = '還原影像';
+        // 當訪客專心放大睇細節時突然突襲！
+        const code = currentCard ? currentCard.dataset.code : '';
+        if (enhanceCount === 1 || code.includes('07:37') || code.includes('WHITE_SOCK')) {
+          setTimeout(() => {
+            if (modal.classList.contains('is-open')) {
+              triggerJumpscare(true);
+            }
+          }, 850);
+        }
       } else {
         enhanceBtn.textContent = '檢視異常影格 (ENHANCE)';
       }
@@ -1799,6 +1966,9 @@
       camIdx = (camIdx + 1) % cctvFeeds.length;
       cctvImg.src = cctvFeeds[camIdx].img;
       document.querySelector('.cctv-top span').innerHTML = `<span class="rec-dot"></span>REC · ${cctvFeeds[camIdx].label}`;
+      if (camIdx === 2) {
+        setTimeout(() => triggerJumpscare(true), 450);
+      }
     });
 
     document.getElementById('exit-abyss-btn').addEventListener('click', () => {
